@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Before me, there was Saif: the journey of Saif ur Rehman</title>
+<meta name="description" content="How Saif ur Rehman went from an exam result in 2020 to full-stack development: pre-engineering, the first pages, a computer science degree, client work and the systems since.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Before me, there was Saif: the journey of Saif ur Rehman">
+<meta property="og:description" content="Saif's story from 2020 to now, told by his website and drawn in dots.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1c1917">
+<!-- <link rel="canonical" href="https://[your domain]/"> : add once the site has its domain -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="service">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Code+Pro:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  /* palette: warm stone and orange, after the inspiration site (sand, dark brown, light stone, orange) */
+  --p-bg: #f5f5f4; --p-surface: #e7e5e4; --p-ink: #1c1917; --p-muted: #6f6a66;
+  --p-accent: #f54900; --p-accent-ink: #ffffff; --p-action: #f54900; --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1917; --p-inv-surface: #292524; --p-inv-ink: #f5f5f4; --p-inv-muted: #a6a09b;
+  --p-inv-accent: #f5f5f4; --p-inv-accent-ink: #1c1917; --p-inv-action: #f5f5f4; --p-inv-action-ink: #1c1917;
+  --orange-lit: #ff6a2b;      /* the orange on the dark grounds */
+  --orange-soft: #ff8c5a;
+  /* type: after the inspiration site's Saans (a paid face; Hanken Grotesk is the free one closest to it)
+     and Office Code Pro (built on Source Code Pro). With a Saans licence, its @font-face makes it lead. */
+  --font-display: "Saans", "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --font-mono: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.05em;
+}
+</style>
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/site/site.css?v=78">
+<script>
+// the loader plays on the first page of a visit and on a reload; otherwise the hero makes its usual entrance
+(() => {
+  const c = document.documentElement.classList;
+  window.ldOff = () => { c.remove('ld-on'); c.add('m-enter'); setTimeout(() => c.add('m-enter-done'), 700); };
+  let play = false;
+  try {
+    const how = performance.getEntriesByType('navigation')[0]?.type;
+    play = !matchMedia('(prefers-reduced-motion: reduce)').matches && how !== 'back_forward' && (how === 'reload' || !sessionStorage.getItem('ld'));
+    sessionStorage.setItem('ld', '1');
+  } catch { /* no storage: no loader */ }
+  if (play) c.add('ld-on'); else window.ldOff();
+})();
+</script>
+<script src="assets/site/loader.js?v=12" onerror="ldOff()"></script>
+<link rel="stylesheet" href="assets/site/journey.css?v=11">
+</head>
+<body class="jpage">
+<header class="nav nav--tone is-top">
+  <!-- one bar in the middle, the logo at its heart: assets/site/nav.js -->
+  <span class="nav__glass" aria-hidden="true"></span>
+  <svg class="nav__edge" aria-hidden="true"><path/></svg>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <nav class="nav__row" id="site-nav" aria-label="Main">
+    <div class="nav__side nav__side--l">
+      <div class="nav__item" style="--o:3"><a class="nav__link" href="index.html#work" data-dots="work">Work</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="index.html#process" data-dots="process">Process</a></div>
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="index.html#about" data-dots="about">About</a></div>
+      <a class="nav__quick" href="index.html#work">Work</a>
+    </div>
+    <a class="nav__logo" href="index.html" aria-label="Saif, home page"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="61.0" cy="23.0" r="2.7"/><circle cx="58.3" cy="17.1" r="3.7"/><circle cx="52.6" cy="11.3" r="4.5"/><circle cx="43.4" cy="8.1" r="5.2"/><circle cx="32.4" cy="9.4" r="5.8"/><circle cx="22.7" cy="16.6" r="6.3"/><circle cx="20.3" cy="29.3" r="6.7"/><circle cx="28.2" cy="40.0" r="6.9"/><circle cx="41.0" cy="46.0" r="7.0"/><circle cx="53.7" cy="51.9" r="6.9"/><circle cx="61.6" cy="62.6" r="6.7"/><circle cx="59.3" cy="75.3" r="6.3"/><circle cx="49.8" cy="82.6" r="5.8"/><circle cx="38.7" cy="83.9" r="5.2"/><circle cx="29.5" cy="80.8" r="4.5"/><circle cx="23.7" cy="75.0" r="3.7"/><circle cx="21.0" cy="69.1" r="2.7"/><circle cx="79" cy="81" r="5.6" class="logo-dot"/></svg></a>
+    <div class="nav__side nav__side--r">
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="journey.html" aria-current="page" data-dots="journey">Journey</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="index.html#stack" data-dots="stack">Stack</a></div>
+      <div class="nav__item" style="--o:3"><a class="nav__link" href="index.html#archive" data-dots="archive">Archive</a></div>
+      <!-- the phone menu's button: a word that turns from Menu to Close (assets/site/mobile-menu.js) -->
+      <button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <span class="mnav__tl" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- the phone menu: the dark ground drops in as six columns, the words rise into place on their rules,
+     the section you are in is underlined by the pen; the ways to write sit at the foot -->
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="mnav__cols" aria-hidden="true"><i style="--c:0"></i><i style="--c:1"></i><i style="--c:2"></i><i style="--c:3"></i><i style="--c:4"></i><i style="--c:5"></i></div>
+  <div class="mnav__inner">
+    <nav aria-label="Sections">
+      <ul class="mnav__list">
+        <li style="--i:0"><a class="mnav__link" href="index.html#work"><span class="mnav__mask"><span class="mnav__word">Work</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:1"><a class="mnav__link" href="index.html#process"><span class="mnav__mask"><span class="mnav__word">Process</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:2"><a class="mnav__link" href="index.html#about"><span class="mnav__mask"><span class="mnav__word">About</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:3"><a class="mnav__link" href="#start"><span class="mnav__mask"><span class="mnav__word">Journey</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:4"><a class="mnav__link" href="index.html#stack"><span class="mnav__mask"><span class="mnav__word">Stack</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:5"><a class="mnav__link" href="index.html#archive"><span class="mnav__mask"><span class="mnav__word">Archive</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:6"><a class="mnav__link" href="contact.html"><span class="mnav__mask"><span class="mnav__word">Contact</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="mnav__foot">
+      <div class="mnav__block">
+        <p class="mnav__label">Write to him</p>
+        <a class="mnav__mail" href="mailto:connect.saifurrehman@gmail.com?subject=Project%20enquiry">connect.saifurrehman@gmail.com</a>
+      </div>
+      <div class="mnav__block">
+        <p class="mnav__label">Find him on</p>
+        <ul class="mnav__soc">
+          <li><a href="https://www.linkedin.com/in/saif-developer/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/Leader437" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.upwork.com/freelancers/~0127e549739810c4bb" target="_blank" rel="noopener">Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://wa.me/923046501042" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<main id="top">
+<article class="jny" id="journey">
+  <canvas class="jny__dots" aria-hidden="true"></canvas>
+  <div class="odo" aria-hidden="true"><span>202</span><span class="odo__win"><span class="odo__reel"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></span></div>
+
+  <section class="ch ch--dark ch--intro" id="start" data-shape="field" data-date="2020.5" data-hold="0.25" style="--n:0;--hold:.25" aria-labelledby="start-h">
+    <div class="ch__stage"><div class="wrap">
+      <h1 id="start-h">Before me, there was Saif.</h1>
+      <p class="ch__text">I wasn't around for most of this, so the dots will draw it for you. It starts with an exam result in 2020. It ends with me. Scroll.</p>
+    </div></div>
+  </section>
+
+  <section class="ch ch--light" id="school" data-shape="book" data-date="2020.95" data-year="2020" data-hold="0.7" style="--n:0;--hold:0.7" aria-labelledby="school-h">
+    <div class="ch__stage">
+      <div class="wrap"><div class="ch__copy">
+        <p class="ch__year" aria-hidden="true">2020</p>
+        <p class="ch__label">Dec 2020 / Matriculation</p>
+        <h2 id="school-h">92% got him a scholarship.</h2>
+        <p class="ch__text">He finished matriculation at Govt. MC High School with 92%. Punjab College saw the number and gave him a merit scholarship. He was one of those kids.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="ch ch--light" id="college" data-shape="gear" data-date="2022.95" data-year="2022" data-hold="0.7" style="--n:0;--hold:0.7" aria-labelledby="college-h">
+    <div class="ch__stage">
+      <div class="wrap"><div class="ch__copy">
+        <p class="ch__year" aria-hidden="true">2022</p>
+        <p class="ch__label">Dec 2022 / FSc Pre-Engineering</p>
+        <h2 id="college-h">He was going to be an engineer.</h2>
+        <p class="ch__text">Physics, chemistry and maths at Punjab College, on that scholarship. He came out with A+ grades. The plan was going well. I was not in the plan.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="ch ch--dark ch--work" id="first-pages" data-shape="code" data-date="2023.54" data-year="2023" data-hold="0.9" style="--n:3;--hold:0.9" aria-labelledby="first-pages-h">
+    <div class="ch__stage">
+      <div class="wrap"><div class="ch__copy">
+        <p class="ch__year" aria-hidden="true">2023</p>
+        <p class="ch__label">Jul 2023 / Self-taught</p>
+        <h2 id="first-pages-h">Then he opened a code editor.</h2>
+        <p class="ch__text">In July 2023 he made a page for a coffee shop. Three weeks later, a sneaker store. By the end of December, a whole gym. This is where my family starts.</p>
+      </div></div>
+      <ol class="fly" aria-label="Work from 2023">
+        <li class="shotcard"><a class="shotcard__in" href="https://coffee-theta-six.vercel.app/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/work/coffee-800.webp" alt="Coffee, a coffee shop landing page" width="768" height="480" loading="lazy" decoding="async"></span><span class="shotcard__cap"><span class="shotcard__name">Coffee</span> <time datetime="2023-07-25">25 Jul 2023</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li class="shotcard"><a class="shotcard__in" href="https://sneakers-ecommerce-rose.vercel.app" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/work/roby-800.webp" alt="Roby, a sneaker store" width="768" height="480" loading="lazy" decoding="async"></span><span class="shotcard__cap"><span class="shotcard__name">Roby</span> <time datetime="2023-08-15">15 Aug 2023</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li class="shotcard"><a class="shotcard__in" href="https://leader437.github.io/FitFreaks/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/work/fitfreaks-800.webp" alt="FitFreaks, a gym website" width="768" height="480" loading="lazy" decoding="async"></span><span class="shotcard__cap"><span class="shotcard__name">FitFreaks</span> <time datetime="2023-12-30">30 Dec 2023</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ch ch--dark" id="university" data-shape="plane" data-date="2023.98" data-year="2023" data-hold="0.7" style="--n:0;--hold:0.7" aria-labelledby="university-h">
+    <div class="ch__stage">
+      <div class="wrap"><div class="ch__copy">
+        <p class="ch__year" aria-hidden="true">2023</p>
+        <p class="ch__label">2023 / BSCS, Air University</p>
+        <h2 id="university-h">So he made it official.</h2>
+        <p class="ch__text">He started a computer science degree at Air University. Three certificates from Meta came on the side.</p>
+        <ul class="ch__list"><li>HTML and CSS in Depth</li><li>Programming with JavaScript</li><li>Advanced React</li></ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="ch ch--dark ch--work" id="practice" data-shape="stack" data-date="2024.35" data-year="2024" data-hold="0.9" style="--n:1;--hold:0.9" aria-labelledby="practice-h">
+    <div class="ch__stage">
+      <div class="wrap"><div class="ch__copy">
+        <p class="ch__year" aria-hidden="true">2024</p>
+        <p class="ch__label">2024 / Learning to animate</p>
+        <h2 id="practice-h">He took an Apple page apart.</h2>
+        <p class="ch__text">He rebuilt the Vision Pro page in GSAP, scene by scene, until he understood how it moves. If I move well, thank that page.</p>
+      </div></div>
+      <ol class="fly" aria-label="Work from 2024">
+        <li class="shotcard"><a class="shotcard__in" href="https://leader437.github.io/Vision-pro/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/journey/vision-pro.webp" alt="Practice rebuild of the Apple Vision Pro page" width="768" height="480" loading="lazy" decoding="async"><video muted loop playsinline preload="none" poster="assets/site/journey/vision-pro.webp" data-src="assets/site/journey/vision-pro.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="shotcard__cap"><span class="shotcard__name">Vision Pro, rebuilt</span> <time datetime="2024-03-15">15 Mar 2024</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ch ch--dark ch--work" id="clients" data-shape="globe" data-date="2025.05" data-year="2025" data-hold="0.9" style="--n:3;--hold:0.9" aria-labelledby="clients-h">
+    <div class="ch__stage">
+      <div class="wrap"><div class="ch__copy">
+        <p class="ch__year" aria-hidden="true">2025</p>
+        <p class="ch__label">2025 / Client work</p>
+        <h2 id="clients-h">Then people started paying him.</h2>
+        <p class="ch__text">In October 2024 he joined Devcir, a remote agency, as a MERN stack developer. He built the front end of a CRM and two studio sites, Persee and Founders. Then came Barbex, a barbecue cleaner in Canada.</p>
+      </div></div>
+      <ol class="fly" aria-label="Work from 2025">
+        <li class="shotcard"><a class="shotcard__in" href="https://www.agencepersee.com/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/journey/persee.webp" alt="Agence Persee website" width="768" height="480" loading="lazy" decoding="async"><video muted loop playsinline preload="none" poster="assets/site/journey/persee.webp" data-src="assets/site/journey/persee.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="shotcard__cap"><span class="shotcard__name">Agence Persee</span> <time datetime="2025-01-15">15 Jan 2025</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li class="shotcard"><a class="shotcard__in" href="https://www.agencefounders.com/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/journey/founders.webp" alt="Agence Founders website" width="768" height="480" loading="lazy" decoding="async"><video muted loop playsinline preload="none" poster="assets/site/journey/founders.webp" data-src="assets/site/journey/founders.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="shotcard__cap"><span class="shotcard__name">Agence Founders</span> <time datetime="2025-02-01">1 Feb 2025</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li class="shotcard"><a class="shotcard__in" href="https://www.barbexcleaning.ca/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/work/barbex-800.webp" alt="Barbex cleaning company website" width="768" height="480" loading="lazy" decoding="async"></span><span class="shotcard__cap"><span class="shotcard__name">Barbex</span> <time datetime="2025-09-15">15 Sep 2025</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ch ch--dark ch--work" id="now" data-shape="portrait" data-date="2026.2" data-year="2026" data-hold="1.1" style="--n:3;--hold:1.1" aria-labelledby="now-h">
+    <div class="ch__stage">
+      <div class="wrap"><div class="ch__copy">
+        <p class="ch__year" aria-hidden="true">2026</p>
+        <p class="ch__label">2026 / Now</p>
+        <h2 id="now-h">And then he made me.</h2>
+        <p class="ch__text">He started the year finishing BarakahAid, a donation platform built with a small team. Réno Énergie came in March, WapsiLoad and Stockforge in December. He does the whole thing now, front and back.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="contact.html">Talk to Saif</a><a class="btn btn--secondary" href="index.html#work">See his work</a></div>
+      </div></div>
+      <ol class="fly" aria-label="Work from 2026">
+        <li class="shotcard"><a class="shotcard__in" href="https://www.renoenergie.ca/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/journey/reno-energie.webp" alt="Réno Énergie website" width="768" height="480" loading="lazy" decoding="async"><video muted loop playsinline preload="none" poster="assets/site/journey/reno-energie.webp" data-src="assets/site/journey/reno-energie.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="shotcard__cap"><span class="shotcard__name">Réno Énergie</span> <time datetime="2026-03-10">10 Mar 2026</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li class="shotcard"><a class="shotcard__in" href="https://wapsiload.vercel.app/" target="_blank" rel="noopener" data-cursor="Visit"><span class="shotcard__pic"><img src="assets/site/journey/wapsiload.webp" alt="WapsiLoad, a site for booking space on return trucks" width="768" height="480" loading="lazy" decoding="async"><video muted loop playsinline preload="none" poster="assets/site/journey/wapsiload.webp" data-src="assets/site/journey/wapsiload.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="shotcard__cap"><span class="shotcard__name">WapsiLoad</span> <time datetime="2026-12-06">6 Dec 2026</time><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li class="shotcard"><div class="shotcard__in"><span class="shotcard__pic"><img src="assets/site/journey/stockforge.webp" alt="Stockforge, a stock and billing app, shown with sample data" width="768" height="480" loading="lazy" decoding="async"><video muted loop playsinline preload="none" poster="assets/site/journey/stockforge.webp" data-src="assets/site/journey/stockforge.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="shotcard__cap"><span class="shotcard__name">Stockforge</span> <time datetime="2026-12-20">20 Dec 2026</time></span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="rail">
+    <nav class="rail__in" aria-label="Years">
+      <ol class="rail__years"><li><a href="#school" data-y="2020">2020</a></li><li><span data-y="2021">2021</span></li><li><a href="#college" data-y="2022">2022</a></li><li><a href="#first-pages" data-y="2023">2023</a></li><li><a href="#practice" data-y="2024">2024</a></li><li><a href="#clients" data-y="2025">2025</a></li><li><a href="#now" data-y="2026">2026</a></li></ol>
+      <span class="rail__fill" aria-hidden="true"></span><span class="rail__dot" aria-hidden="true"></span>
+    </nav>
+    <button class="rail__pause" type="button" aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="is-pause" d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2"/><path class="is-play" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
+  </div>
+</article>
+</main>
+
+<footer class="jfoot ground-inverse">
+  <div class="wrap">
+    <ul class="socials-row">
+      <li><a class="link" href="https://www.linkedin.com/in/saif-developer/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a class="link" href="https://github.com/Leader437" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a class="link" href="https://www.upwork.com/freelancers/~0127e549739810c4bb" target="_blank" rel="noopener">Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a class="link" href="https://wa.me/923046501042" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+    <a class="link footer__top" href="#school" data-up>Back to 2020 <span aria-hidden="true">&uarr;</span></a>
+    <span class="jfoot__c">&copy; 2026 Saif ur Rehman</span>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/site/site.js?v=32" defer></script>
+<script src="assets/site/journey-dots.js?v=10" defer></script>
+<script src="assets/site/journey.js?v=7" defer></script>
+<script src="assets/site/cursor.js?v=21" defer></script>
+<script src="assets/site/nav.js?v=4" defer></script>
+<script src="assets/site/mobile-menu.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saif ur Rehman: full-stack developer</title>
+<meta name="description" content="Hi, I'm the website of Saif ur Rehman, a full-stack developer in Punjab, Pakistan. He builds landing pages like me and the business systems behind them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saif ur Rehman: full-stack developer">
+<meta property="og:description" content="Hi. I'm the website. Saif made me, and he builds the systems behind sites like me, too.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1c1917">
+<!-- <link rel="canonical" href="https://[your domain]/"> : add once the site has its domain -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="service">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Code+Pro:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  /* palette: warm stone and orange, after the inspiration site (sand, dark brown, light stone, orange) */
+  --p-bg: #f5f5f4; --p-surface: #e7e5e4; --p-ink: #1c1917; --p-muted: #6f6a66;
+  --p-accent: #f54900; --p-accent-ink: #ffffff; --p-action: #f54900; --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1917; --p-inv-surface: #292524; --p-inv-ink: #f5f5f4; --p-inv-muted: #a6a09b;
+  --p-inv-accent: #f5f5f4; --p-inv-accent-ink: #1c1917; --p-inv-action: #f5f5f4; --p-inv-action-ink: #1c1917;
+  --orange-lit: #ff6a2b;      /* the orange on the dark grounds */
+  --orange-soft: #ff8c5a;
+  /* type: after the inspiration site's Saans (a paid face; Hanken Grotesk is the free one closest to it)
+     and Office Code Pro (built on Source Code Pro). With a Saans licence, its @font-face makes it lead. */
+  --font-display: "Saans", "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --font-mono: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.05em;
+}
+</style>
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/site/site.css?v=78">
+<script>
+// the loader plays on the first page of a visit and on a reload; otherwise the hero makes its usual entrance
+(() => {
+  const c = document.documentElement.classList;
+  window.ldOff = () => { c.remove('ld-on'); c.add('m-enter'); setTimeout(() => c.add('m-enter-done'), 700); };
+  let play = false;
+  try {
+    const how = performance.getEntriesByType('navigation')[0]?.type;
+    play = !matchMedia('(prefers-reduced-motion: reduce)').matches && how !== 'back_forward' && (how === 'reload' || !sessionStorage.getItem('ld'));
+    sessionStorage.setItem('ld', '1');
+  } catch { /* no storage: no loader */ }
+  if (play) c.add('ld-on'); else window.ldOff();
+})();
+</script>
+<script src="assets/site/loader.js?v=12" onerror="ldOff()"></script>
+</head>
+<body>
+<!-- type: service (a freelance developer people hire)
+     deal: palette warm stone and orange, type Hanken Grotesk (+ Source Code Pro), hero split
+     reworked as the portrait hero the brief asks for, nav-tone, close-type, footer-dark, buttons solid, mark: a dotted S
+     moment: pinned-chapters, built with GSAP ScrollTrigger as the screen stack in #work -->
+
+<header class="nav nav--tone is-top">
+  <!-- one bar in the middle, the logo at its heart: assets/site/nav.js -->
+  <span class="nav__glass" aria-hidden="true"></span>
+  <svg class="nav__edge" aria-hidden="true"><path/></svg>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <nav class="nav__row" id="site-nav" aria-label="Main">
+    <div class="nav__side nav__side--l">
+      <div class="nav__item" style="--o:3"><a class="nav__link" href="#work" data-dots="work">Work</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="#process" data-dots="process">Process</a></div>
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="#about" data-dots="about">About</a></div>
+      <a class="nav__quick" href="#work">Work</a>
+    </div>
+    <a class="nav__logo" href="#top" aria-label="Saif, back to the top"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="61.0" cy="23.0" r="2.7"/><circle cx="58.3" cy="17.1" r="3.7"/><circle cx="52.6" cy="11.3" r="4.5"/><circle cx="43.4" cy="8.1" r="5.2"/><circle cx="32.4" cy="9.4" r="5.8"/><circle cx="22.7" cy="16.6" r="6.3"/><circle cx="20.3" cy="29.3" r="6.7"/><circle cx="28.2" cy="40.0" r="6.9"/><circle cx="41.0" cy="46.0" r="7.0"/><circle cx="53.7" cy="51.9" r="6.9"/><circle cx="61.6" cy="62.6" r="6.7"/><circle cx="59.3" cy="75.3" r="6.3"/><circle cx="49.8" cy="82.6" r="5.8"/><circle cx="38.7" cy="83.9" r="5.2"/><circle cx="29.5" cy="80.8" r="4.5"/><circle cx="23.7" cy="75.0" r="3.7"/><circle cx="21.0" cy="69.1" r="2.7"/><circle cx="79" cy="81" r="5.6" class="logo-dot"/></svg></a>
+    <div class="nav__side nav__side--r">
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="journey.html" data-dots="journey">Journey</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="#stack" data-dots="stack">Stack</a></div>
+      <div class="nav__item" style="--o:3"><a class="nav__link" href="#archive" data-dots="archive">Archive</a></div>
+      <!-- the phone menu's button: a word that turns from Menu to Close (assets/site/mobile-menu.js) -->
+      <button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <span class="mnav__tl" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- the phone menu: the dark ground drops in as six columns, the words rise into place on their rules,
+     the section you are in is underlined by the pen; the ways to write sit at the foot -->
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="mnav__cols" aria-hidden="true"><i style="--c:0"></i><i style="--c:1"></i><i style="--c:2"></i><i style="--c:3"></i><i style="--c:4"></i><i style="--c:5"></i></div>
+  <div class="mnav__inner">
+    <nav aria-label="Sections">
+      <ul class="mnav__list">
+        <li style="--i:0"><a class="mnav__link" href="#work"><span class="mnav__mask"><span class="mnav__word">Work</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:1"><a class="mnav__link" href="#process"><span class="mnav__mask"><span class="mnav__word">Process</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:2"><a class="mnav__link" href="#about"><span class="mnav__mask"><span class="mnav__word">About</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:3"><a class="mnav__link" href="journey.html"><span class="mnav__mask"><span class="mnav__word">Journey</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:4"><a class="mnav__link" href="#stack"><span class="mnav__mask"><span class="mnav__word">Stack</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:5"><a class="mnav__link" href="#archive"><span class="mnav__mask"><span class="mnav__word">Archive</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:6"><a class="mnav__link" href="contact.html"><span class="mnav__mask"><span class="mnav__word">Contact</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="mnav__foot">
+      <div class="mnav__block">
+        <p class="mnav__label">Write to him</p>
+        <a class="mnav__mail" href="mailto:connect.saifurrehman@gmail.com?subject=Project%20enquiry">connect.saifurrehman@gmail.com</a>
+      </div>
+      <div class="mnav__block">
+        <p class="mnav__label">Find him on</p>
+        <ul class="mnav__soc">
+          <li><a href="https://www.linkedin.com/in/saif-developer/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/Leader437" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.upwork.com/freelancers/~0127e549739810c4bb" target="_blank" rel="noopener">Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://wa.me/923046501042" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO: the dotted portrait in the centre, the claim above it -->
+  <section class="hero hero--portrait ground-inverse" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="hero-notice">Saif ur Rehman · Full-stack developer · Punjab, Pakistan</p>
+        <h1 id="hero-h" class="hero-title">Hi. I'm the website.<br> This guy made me.</h1>
+        <div class="hero-stage">
+          <p class="hero__lead">He builds pages like me, and the systems behind them that nobody claps for. I get the compliments. He gets the bugs.</p>
+          <div class="hero-portrait" id="portrait" data-cursor-native role="img" aria-label="Dotted portrait of Saif ur Rehman">
+            <noscript><img src="assets/site/portrait-dither.png" alt=""></noscript>
+          </div>
+          <div class="btn-row hero-actions">
+            <a class="btn btn--primary" href="contact.html">Talk to Saif<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#work">See his work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK: the design board (assets/site/work.js); a plain list with reduced motion -->
+  <section class="section work ground-inverse" id="work" aria-labelledby="work-h" data-scroll-moment="board">
+    <div class="wrap">
+     <div class="work__stage">
+      <div class="work__board">
+      <div class="section-head work__head">
+        <h2 id="work-h">Meet the family.</h2>
+      </div>
+      <div class="work__body">
+        <article class="project" data-name="Stockforge">
+          <div class="project__info">
+            <h3 class="project__name">Stockforge</h3>
+            <div class="project__facts"><p class="project__meta t-label">2026 · Windows desktop app</p>
+            <p class="project__tools t-label">Electron · React · TypeScript · SQLite</p></div>
+            <p>The serious one. Works in a medicine shop: counts the stock, writes the bills, and knows which cough syrup expires first. Never goes online. Saif built all of it, front end, back end and database.</p>
+            <p class="project__private t-label">Private app. The data here is made up.</p>
+          </div>
+          <figure class="project__shot">
+            <a><img src="assets/site/work/stockforge.webp" srcset="assets/site/work/stockforge-800.webp 800w, assets/site/work/stockforge.webp 1600w" sizes="(max-width: 1023px) calc(100vw - 48px), 60vw" alt="Stockforge dashboard with sample data: sales, profit and margin for the month, a 30-day sales chart, and stock warnings" width="1600" height="1000" loading="lazy"><video data-src="assets/site/work/stockforge.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></a>
+          </figure>
+        </article>
+
+        <article class="project" data-name="WapsiLoad">
+          <div class="project__info">
+            <h3 class="project__name">WapsiLoad</h3>
+            <div class="project__facts"><p class="project__meta t-label">2026 · Webathon, team of two</p>
+            <p class="project__tools t-label">React · TypeScript · NestJS · PostgreSQL</p></div>
+            <p>The one who can't stand waste. Trucks often drive home half empty, so it sells the gap by the kilo: send 300 kg without hiring the whole truck. Saif did the design and the front end.</p>
+            <a class="link project__link" href="https://wapsiload.vercel.app/" target="_blank" rel="noopener">Visit wapsiload.vercel.app<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <figure class="project__shot">
+            <a href="https://wapsiload.vercel.app/" target="_blank" rel="noopener" tabindex="-1" data-cursor="Visit"><img src="assets/site/work/wapsiload.webp" srcset="assets/site/work/wapsiload-800.webp 800w, assets/site/work/wapsiload.webp 1600w" sizes="(max-width: 1023px) calc(100vw - 48px), 60vw" alt="Home page of WapsiLoad: the line Ship by the kilo on trucks heading home, above a road leading to the truck search" width="1600" height="1000" loading="lazy"><video data-src="assets/site/work/wapsiload.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></a>
+          </figure>
+        </article>
+
+        <article class="project" data-name="Réno Énergie">
+          <div class="project__info">
+            <h3 class="project__name">Réno Énergie</h3>
+            <div class="project__facts"><p class="project__meta t-label">2026 · With Persee</p>
+            <p class="project__tools t-label">Webflow · GSAP · Swiper · Lenis</p></div>
+            <p>The one with the lake view. Speaks French, helps Canadian homes waste less heat, and shows you around like a house tour: the house, what gets fixed, what's guaranteed. Built in Webflow, timed in GSAP.</p>
+            <a class="link project__link" href="https://www.renoenergie.ca/" target="_blank" rel="noopener">Visit renoenergie.ca<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <figure class="project__shot">
+            <a href="https://www.renoenergie.ca/" target="_blank" rel="noopener" tabindex="-1" data-cursor="Visit"><img src="assets/site/work/reno-energie.webp" srcset="assets/site/work/reno-energie-800.webp 800w, assets/site/work/reno-energie.webp 1600w" sizes="(max-width: 1023px) calc(100vw - 48px), 60vw" alt="Home page of the Réno Énergie website: a lake and forest under the company's navigation" width="1600" height="1000" loading="lazy"><video data-src="assets/site/work/reno-energie.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></a>
+          </figure>
+        </article>
+
+        <article class="project" data-name="Barbex">
+          <div class="project__info">
+            <h3 class="project__name">Barbex</h3>
+            <div class="project__facts"><p class="project__meta t-label">2025 · With Persee</p>
+            <p class="project__tools t-label">Webflow · Webflow interactions</p></div>
+            <p>The one judging your grill. It cleans barbecues for a living, and whatever you ask, the answer is the same button: Book now. Built in Webflow with the Persee team.</p>
+            <a class="link project__link" href="https://www.barbexcleaning.ca/" target="_blank" rel="noopener">Visit barbexcleaning.ca<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <figure class="project__shot">
+            <a href="https://www.barbexcleaning.ca/" target="_blank" rel="noopener" tabindex="-1" data-cursor="Visit"><img src="assets/site/work/barbex.webp" srcset="assets/site/work/barbex-800.webp 800w, assets/site/work/barbex.webp 1600w" sizes="(max-width: 1023px) calc(100vw - 48px), 60vw" alt="Home page of the Barbex barbecue-cleaning website" width="1600" height="1000" loading="lazy"></a>
+          </figure>
+        </article>
+
+        <article class="project" data-name="Founders">
+          <div class="project__info">
+            <h3 class="project__name">Founders</h3>
+            <div class="project__facts"><p class="project__meta t-label">2025 · Agency site</p>
+            <p class="project__tools t-label">Webflow · GSAP</p></div>
+            <p>The dramatic one. Its people shoot commercials and brand films, so it never just loads. It makes an entrance: long scenes, cut together in Webflow and GSAP.</p>
+            <a class="link project__link" href="https://www.agencefounders.com/" target="_blank" rel="noopener">Visit agencefounders.com<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <figure class="project__shot">
+            <a href="https://www.agencefounders.com/" target="_blank" rel="noopener" tabindex="-1" data-cursor="Visit"><img src="assets/site/work/founders.webp" srcset="assets/site/work/founders-800.webp 800w, assets/site/work/founders.webp 1600w" sizes="(max-width: 1023px) calc(100vw - 48px), 60vw" alt="Home page of the Founders agency website" width="1600" height="1000" loading="lazy"><video data-src="assets/site/work/founders.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></a>
+          </figure>
+        </article>
+
+        <article class="project" data-name="Persee">
+          <div class="project__info">
+            <h3 class="project__name">Persee</h3>
+            <div class="project__facts"><p class="project__meta t-label">2025 · Agency site</p>
+            <p class="project__tools t-label">Webflow · GSAP</p></div>
+            <p>The cool cousin. Wears black and red, rarely sits still, and belongs to the studio that brought in two of the others here. Layered parallax, timed in GSAP.</p>
+            <a class="link project__link" href="https://www.agencepersee.com/" target="_blank" rel="noopener">Visit agencepersee.com<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <figure class="project__shot">
+            <a href="https://www.agencepersee.com/" target="_blank" rel="noopener" tabindex="-1" data-cursor="Visit"><img src="assets/site/work/persee.webp" srcset="assets/site/work/persee-800.webp 800w, assets/site/work/persee.webp 1600w" sizes="(max-width: 1023px) calc(100vw - 48px), 60vw" alt="Home page of the Persee agency website" width="1600" height="1000" loading="lazy"><video data-src="assets/site/work/persee.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></a>
+          </figure>
+        </article>
+        <article class="project project--empty" data-name="Yours">
+          <div class="project__info">
+            <h3 class="project__name">Your site</h3>
+            <div class="project__facts"><p class="project__meta t-label">Number seven, not born yet</p></div>
+            <p>There's room for one more. A landing page, an admin panel, a whole system: tell Saif what you need and he'll build it. I've always wanted a little sister.</p>
+            <a class="link project__link" href="contact.html">Talk to Saif</a>
+          </div>
+          <figure class="project__shot"><a href="contact.html" tabindex="-1" data-cursor="Start" aria-hidden="true"><span class="project__plus"></span></a></figure>
+        </article>
+      </div>
+     </div>
+     </div>
+    </div>
+  </section>
+
+  <!-- DRAW: the page draws itself as you scroll: the sketch, its measurements, then the live site.
+       Pinned on a desktop; on a phone it draws as it passes; with reduced motion it rests finished. -->
+  <section class="section draw ground-inverse" id="process" aria-labelledby="draw-h" data-scroll-moment="self-drawing">
+    <div class="wrap">
+      <div class="draw__stage">
+        <div class="draw__text">
+          <h2 id="draw-h">This is how we're born.</h2>
+          <ol class="draw__steps">
+            <li class="draw__step"><h3>Draw it</h3><p>You tell Saif what you need. He draws it in Figma. We're all rectangles at this age.</p></li>
+            <li class="draw__step"><h3>Measure it</h3><p>Spacing, the phone version, what gets stored and who can see it. It tickles.</p></li>
+            <li class="draw__step"><h3>Wake it up</h3><p>He wires the front to the back, then tries to break us. It's not personal. You get the link.</p></li>
+          </ol>
+        </div>
+        <div class="draw__art">
+          <svg class="draw__svg" viewBox="0 0 1000 640" role="img" aria-labelledby="draw-svg-t">
+  <title id="draw-svg-t">A web page drawn as a sketch, measured with spacing marks, then shown live</title>
+  <g class="dr-guides"><line class="dr-guide" x1="80" y1="96" x2="80" y2="588"/><line class="dr-guide" x1="220" y1="96" x2="220" y2="588"/><line class="dr-guide" x1="360" y1="96" x2="360" y2="588"/><line class="dr-guide" x1="500" y1="96" x2="500" y2="588"/><line class="dr-guide" x1="640" y1="96" x2="640" y2="588"/><line class="dr-guide" x1="780" y1="96" x2="780" y2="588"/><line class="dr-guide" x1="920" y1="96" x2="920" y2="588"/></g>
+  <g class="dr-fills">
+    <path class="dr-fill dr-fill--img" d="M530 170H910A10 10 0 0 1 920 180V460A10 10 0 0 1 910 470H530A10 10 0 0 1 520 460V180A10 10 0 0 1 530 170Z"/>
+    <path class="dr-fill dr-fill--btn" d="M100 350H190A20 20 0 0 1 210 370V370A20 20 0 0 1 190 390H100A20 20 0 0 1 80 370V370A20 20 0 0 1 100 350Z"/>
+    <path class="dr-fill dr-fill--card" d="M88 500H332A8 8 0 0 1 340 508V568A8 8 0 0 1 332 576H88A8 8 0 0 1 80 568V508A8 8 0 0 1 88 500Z"/>
+    <path class="dr-fill dr-fill--card" d="M368 500H612A8 8 0 0 1 620 508V568A8 8 0 0 1 612 576H368A8 8 0 0 1 360 568V508A8 8 0 0 1 368 500Z"/>
+    <path class="dr-fill dr-fill--card" d="M648 500H912A8 8 0 0 1 920 508V568A8 8 0 0 1 912 576H648A8 8 0 0 1 640 568V508A8 8 0 0 1 648 500Z"/>
+  </g>
+  <g class="dr-frame">
+    <path class="dr-line" d="M54 40H946A14 14 0 0 1 960 54V586A14 14 0 0 1 946 600H54A14 14 0 0 1 40 586V54A14 14 0 0 1 54 40Z" pathLength="1"/>
+    <path class="dr-line" d="M40 84H960" pathLength="1"/>
+    <path class="dr-line" d="M63 62a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M83 62a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M103 62a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" pathLength="1"/>
+    <path class="dr-line" d="M390 52H610A10 10 0 0 1 620 62V62A10 10 0 0 1 610 72H390A10 10 0 0 1 380 62V62A10 10 0 0 1 390 52Z" pathLength="1"/>
+  </g>
+  <g class="dr-page">
+    <path class="dr-line" d="M84 110H136A4 4 0 0 1 140 114V120A4 4 0 0 1 136 124H84A4 4 0 0 1 80 120V114A4 4 0 0 1 84 110Z" pathLength="1"/>
+    <path class="dr-line" d="M640 117H680M700 117H740M760 117H800" pathLength="1"/>
+    <path class="dr-line" d="M853 104H907A13 13 0 0 1 920 117V117A13 13 0 0 1 907 130H853A13 13 0 0 1 840 117V117A13 13 0 0 1 853 104Z" pathLength="1"/>
+    <path class="dr-line dr-line--bold" d="M88 200H470" pathLength="1"/>
+    <path class="dr-line dr-line--bold" d="M88 238H400" pathLength="1"/>
+    <path class="dr-line dr-line--text" d="M80 284H430M80 302H410M80 320H360" pathLength="1"/>
+    <path class="dr-line" d="M100 350H190A20 20 0 0 1 210 370V370A20 20 0 0 1 190 390H100A20 20 0 0 1 80 370V370A20 20 0 0 1 100 350Z" pathLength="1"/>
+    <path class="dr-line dr-line--btn" d="M118 370H162M154 362L162 370L154 378" pathLength="1"/>
+    <path class="dr-line" d="M530 170H910A10 10 0 0 1 920 180V460A10 10 0 0 1 910 470H530A10 10 0 0 1 520 460V180A10 10 0 0 1 530 170Z" pathLength="1"/>
+    <path class="dr-line dr-line--art" d="M540 440L640 336L706 396L790 300L900 440" pathLength="1"/>
+    <path class="dr-line dr-line--art" d="M828 228a22 22 0 1 0 44 0a22 22 0 1 0 -44 0" pathLength="1"/>
+    <path class="dr-line" d="M88 500H332A8 8 0 0 1 340 508V568A8 8 0 0 1 332 576H88A8 8 0 0 1 80 568V508A8 8 0 0 1 88 500Z" pathLength="1"/>
+    <path class="dr-line" d="M368 500H612A8 8 0 0 1 620 508V568A8 8 0 0 1 612 576H368A8 8 0 0 1 360 568V508A8 8 0 0 1 368 500Z" pathLength="1"/>
+    <path class="dr-line" d="M648 500H912A8 8 0 0 1 920 508V568A8 8 0 0 1 912 576H648A8 8 0 0 1 640 568V508A8 8 0 0 1 648 500Z" pathLength="1"/>
+    <path class="dr-line dr-line--text" d="M100 526H220M100 546H290M380 526H500M380 546H570M660 526H780M660 546H860" pathLength="1"/>
+  </g>
+  <g class="dr-reds">
+    <g class="dr-dim"><path class="dr-red" d="M40 20L960 20" pathLength="1"/><path class="dr-red" d="M40 14V26M960 14V26" pathLength="1"/><g class="dr-tag" transform="translate(500 20)"><rect x="-22.0" y="-10" width="44" height="20" rx="10"/><text x="0" y="4" text-anchor="middle">1440</text></g></g>
+    <g class="dr-dim"><path class="dr-red" d="M470 214L520 214" pathLength="1"/><path class="dr-red" d="M470 208V220M520 208V220" pathLength="1"/><g class="dr-tag" transform="translate(495 196)"><rect x="-14.0" y="-10" width="28" height="20" rx="10"/><text x="0" y="4" text-anchor="middle">72</text></g></g>
+    <g class="dr-dim"><path class="dr-red" d="M224 320L224 350" pathLength="1"/><path class="dr-red" d="M218 320H230M218 350H230" pathLength="1"/><g class="dr-tag" transform="translate(252 335)"><rect x="-14.0" y="-10" width="28" height="20" rx="10"/><text x="0" y="4" text-anchor="middle">32</text></g></g>
+    <g class="dr-dim"><path class="dr-red" d="M520 154L920 154" pathLength="1"/><path class="dr-red" d="M520 148V160M920 148V160" pathLength="1"/><g class="dr-tag" transform="translate(720 154)"><rect x="-18.0" y="-10" width="36" height="20" rx="10"/><text x="0" y="4" text-anchor="middle">560</text></g></g>
+    <g class="dr-dim"><path class="dr-red" d="M340 590L360 590" pathLength="1"/><path class="dr-red" d="M340 584V596M360 584V596" pathLength="1"/><g class="dr-tag" transform="translate(350 612)"><rect x="-14.0" y="-10" width="28" height="20" rx="10"/><text x="0" y="4" text-anchor="middle">24</text></g></g>
+  </g>
+  <g class="dr-live">
+    <circle cx="644" cy="62" r="4"/>
+    <text x="654" y="66">Live</text>
+  </g>
+  <g class="dr-pen" aria-hidden="true"><circle class="dr-pen__glow" r="15"/><circle class="dr-pen__tip" r="5"/></g>
+  <circle class="dr-ripple" cx="145" cy="370" r="30"/>
+  <path class="dr-cursor" d="M0 0L0 22L6 16.5L10.5 26L14 24.5L9.6 15.2L17 15.2Z" transform="translate(166 378)"/>
+</svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section ground-inverse" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-h">He won't tell you this, so I will.</h2>
+      </div>
+      <div class="about__body">
+        <div class="sides" data-sides aria-hidden="true">
+          <div class="sides__draw"><svg class="sides__wide" viewBox="0 0 1320 157" focusable="false"><path id="sides-w" class="sides__out" d="M52.5 143.2Q33.3 143.2 21 133.1Q8.7 123.1 6 106.4L23.8 102.1Q25.8 114.3 33.7 120.6Q41.6 126.9 53.1 126.9Q59.6 126.9 64.8 124.5Q70 122 73 117.5Q76 112.9 76 107.1Q76 101.1 72.7 97.1Q69.4 93.1 63.4 90Q57.3 86.9 49 83.7Q38.1 79.5 30.2 74.7Q22.4 69.8 18.2 63.1Q14 56.4 14 46.9Q14 37.2 18.8 29.7Q23.5 22.2 32.1 17.9Q40.7 13.6 52 13.6Q64.1 13.6 73.4 19.1Q82.8 24.6 88.5 35.6L73.9 44.5Q69.9 37.3 64.2 33.5Q58.6 29.8 51.4 29.8Q45.9 29.8 41.5 32Q37.2 34.1 34.7 37.9Q32.2 41.6 32.2 46.5Q32.2 51.7 35.2 55.5Q38.2 59.2 44 62.2Q49.9 65.2 58.6 68.5Q69.8 72.7 77.7 77.7Q85.5 82.6 89.8 89.4Q94.1 96.2 94.1 106Q94.1 116.8 88.8 125.2Q83.5 133.6 74.2 138.4Q64.9 143.2 52.5 143.2ZM97.9 141.1L146.5 16L160.7 16L209.3 141.1L189.3 141.1L153.8 42.5L118 141.1ZM126.6 113.3L132.3 96.9L175 96.9L180.9 113.3ZM219.1 141.1L219.1 16L237.3 16L237.3 141.1ZM258 141.1L258 16L340.5 16L340.5 32.4L276.3 32.4L276.3 69L332 69L332 85.3L276.3 85.3L276.3 141.1ZM438.4 143.4Q415.7 143.4 403.8 131.4Q391.9 119.4 391.9 95.8L391.9 16L410.1 16L410.1 93.8Q410.1 104.5 412.8 111.8Q415.5 119.2 421.8 122.9Q428 126.6 438.4 126.6Q448.8 126.6 455.1 122.8Q461.4 119 464.1 111.7Q466.9 104.4 466.9 93.7L466.9 16L485 16L485 94.9Q485 118.9 473.1 131.2Q461.2 143.4 438.4 143.4ZM504.5 141.1L504.5 16L543.2 16Q557.8 16 567 20.3Q576.3 24.6 580.8 32.5Q585.2 40.5 585.2 51.5Q585.2 67.7 575.9 76.8Q566.6 86 549.2 87.5Q546.1 87.6 542.2 87.6Q538.2 87.6 534.8 87.6L522.8 87.6L522.8 141.1ZM573.8 141.1L541.7 85.4L560.4 83.2L594.8 141.1ZM522.8 71.4L541.3 71.4Q548.8 71.4 554.5 69.5Q560.2 67.6 563.5 63.3Q566.9 59.1 566.9 51.7Q566.9 44.3 563.5 40.1Q560.2 35.9 554.5 34.1Q548.7 32.4 541.3 32.4L522.8 32.4ZM646.8 141.1L646.8 16L685.5 16Q700.1 16 709.3 20.3Q718.5 24.6 723 32.5Q727.4 40.5 727.4 51.5Q727.4 67.7 718.1 76.8Q708.9 86 691.5 87.5Q688.4 87.6 684.5 87.6Q680.5 87.6 677.1 87.6L665.1 87.6L665.1 141.1ZM716.1 141.1L684 85.4L702.7 83.2L737.1 141.1ZM665.1 71.4L683.6 71.4Q691.1 71.4 696.8 69.5Q702.5 67.6 705.9 63.3Q709.2 59.1 709.2 51.7Q709.2 44.3 705.9 40.1Q702.5 35.9 696.8 34.1Q691 32.4 683.6 32.4L665.1 32.4ZM748.7 141.1L748.7 16L831.4 16L831.4 32.4L767 32.4L767 69L826 69L826 85.3L767 85.3L767 124.7L831.4 124.7L831.4 141.1ZM847.1 141.1L847.1 16L865.3 16L865.3 68.4L924.4 68.4L924.4 16L942.7 16L942.7 141.1L924.4 141.1L924.4 85.4L865.3 85.4L865.3 141.1ZM963.3 141.1L963.3 16L990.2 16L1027.4 112.2L1024.1 112.2L1061.3 16L1088 16L1088 141.1L1069.7 141.1L1069.7 37.2L1071.3 37.5L1034.6 130.3L1016.8 130.3L980 37.5L981.6 37.2L981.6 141.1ZM1097.7 141.1L1146.3 16L1160.5 16L1209 141.1L1189.1 141.1L1153.6 42.5L1117.8 141.1ZM1126.4 113.3L1132.1 96.9L1174.7 96.9L1180.7 113.3ZM1218.8 141.1L1218.8 16L1237.9 16L1300.1 117.3L1295.7 117.3L1295.7 16L1314 16L1314 141.1L1294.6 141.1L1232.8 39.6L1237.1 39.6L1237.1 141.1Z"/><path class="sides__arm" d="M52.5 143.2L33.3 143.2M6 106.4L8.7 123.1M23.8 102.1L25.8 114.3M53.1 126.9L41.6 126.9M49 83.7L57.3 86.9M49 83.7L38.1 79.5M14 46.9L14 56.4M14 46.9L14 37.2M52 13.6L40.7 13.6M52 13.6L64.1 13.6M88.5 35.6L82.8 24.6M73.9 44.5L69.9 37.3M58.6 68.5L49.9 65.2M58.6 68.5L69.8 72.7M94.1 106L94.1 96.2M94.1 106L94.1 116.8M52.5 143.2L64.9 143.2M438.4 143.4L415.7 143.4M391.9 95.8L391.9 119.4M410.1 93.8L410.1 104.5M438.4 126.6L428 126.6M438.4 126.6L448.8 126.6M466.9 93.7L466.9 104.4M485 94.9L485 118.9M438.4 143.4L461.2 143.4M543.2 16L557.8 16M585.2 51.5L585.2 40.5M585.2 51.5L585.2 67.7M549.2 87.5L566.6 86M685.5 16L700.1 16M727.4 51.5L727.4 40.5M727.4 51.5L727.4 67.7M691.5 87.5L708.9 86"/><path class="sides__knob" d="M30.9 143.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M6.3 123.1a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M23.4 114.3a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M39.2 126.9a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M54.9 86.9a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M35.7 79.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M11.6 56.4a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M11.6 37.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M38.3 13.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M61.7 13.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M80.4 24.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M67.5 37.3a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M47.5 65.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M67.4 72.7a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M91.7 96.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M91.7 116.8a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M62.5 143.2a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M413.3 143.4a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M389.5 119.4a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M407.7 104.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M425.6 126.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M446.4 126.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M464.5 104.4a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M482.6 118.9a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M458.8 143.4a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M555.4 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M582.8 40.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M582.8 67.7a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M564.2 86a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M697.7 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M725 40.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M725 67.7a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M706.5 86a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/><path class="sides__node" d="M49.5 140.2h6v6h-6zM3 103.4h6v6h-6zM20.8 99.1h6v6h-6zM50.1 123.9h6v6h-6zM73 104.1h6v6h-6zM46 80.7h6v6h-6zM11 43.9h6v6h-6zM49 10.6h6v6h-6zM85.5 32.6h6v6h-6zM70.9 41.5h6v6h-6zM48.4 26.8h6v6h-6zM29.2 43.5h6v6h-6zM55.6 65.5h6v6h-6zM91.1 103h6v6h-6zM94.9 138.1h6v6h-6zM143.5 13h6v6h-6zM157.7 13h6v6h-6zM206.3 138.1h6v6h-6zM186.3 138.1h6v6h-6zM150.8 39.5h6v6h-6zM115 138.1h6v6h-6zM123.6 110.3h6v6h-6zM129.3 93.9h6v6h-6zM172 93.9h6v6h-6zM177.9 110.3h6v6h-6zM216.1 13h6v6h-6zM234.3 13h6v6h-6zM234.3 138.1h6v6h-6zM255 138.1h6v6h-6zM255 13h6v6h-6zM337.5 13h6v6h-6zM337.5 29.4h6v6h-6zM273.3 29.4h6v6h-6zM273.3 66h6v6h-6zM329 66h6v6h-6zM329 82.3h6v6h-6zM273.3 82.3h6v6h-6zM273.3 138.1h6v6h-6zM435.4 140.4h6v6h-6zM388.9 92.8h6v6h-6zM388.9 13h6v6h-6zM407.1 13h6v6h-6zM407.1 90.8h6v6h-6zM435.4 123.6h6v6h-6zM463.9 90.7h6v6h-6zM463.9 13h6v6h-6zM482 13h6v6h-6zM482 91.9h6v6h-6zM501.5 138.1h6v6h-6zM501.5 13h6v6h-6zM540.2 13h6v6h-6zM582.2 48.5h6v6h-6zM546.2 84.5h6v6h-6zM531.8 84.6h6v6h-6zM519.8 138.1h6v6h-6zM570.8 138.1h6v6h-6zM557.4 80.2h6v6h-6zM591.8 138.1h6v6h-6zM519.8 68.4h6v6h-6zM538.3 68.4h6v6h-6zM563.9 48.7h6v6h-6zM538.3 29.4h6v6h-6zM519.8 29.4h6v6h-6zM643.8 138.1h6v6h-6zM643.8 13h6v6h-6zM682.5 13h6v6h-6zM724.4 48.5h6v6h-6zM688.5 84.5h6v6h-6zM674.1 84.6h6v6h-6zM662.1 138.1h6v6h-6zM713.1 138.1h6v6h-6zM699.7 80.2h6v6h-6zM734.1 138.1h6v6h-6zM662.1 68.4h6v6h-6zM680.6 68.4h6v6h-6zM706.2 48.7h6v6h-6zM680.6 29.4h6v6h-6zM662.1 29.4h6v6h-6zM745.7 13h6v6h-6zM828.4 13h6v6h-6zM828.4 29.4h6v6h-6zM764 29.4h6v6h-6zM764 66h6v6h-6zM823 66h6v6h-6zM823 82.3h6v6h-6zM764 82.3h6v6h-6zM764 121.7h6v6h-6zM828.4 121.7h6v6h-6zM828.4 138.1h6v6h-6zM844.1 138.1h6v6h-6zM844.1 13h6v6h-6zM862.3 13h6v6h-6zM862.3 65.4h6v6h-6zM921.4 65.4h6v6h-6zM921.4 13h6v6h-6zM939.7 13h6v6h-6zM939.7 138.1h6v6h-6zM921.4 138.1h6v6h-6zM921.4 82.4h6v6h-6zM862.3 82.4h6v6h-6zM862.3 138.1h6v6h-6zM960.3 138.1h6v6h-6zM960.3 13h6v6h-6zM987.2 13h6v6h-6zM1024.4 109.2h6v6h-6zM1058.3 13h6v6h-6zM1085 13h6v6h-6zM1085 138.1h6v6h-6zM1066.7 138.1h6v6h-6zM1066.7 34.2h6v6h-6zM1031.6 127.3h6v6h-6zM1013.8 127.3h6v6h-6zM977 34.5h6v6h-6zM978.6 138.1h6v6h-6zM1143.3 13h6v6h-6zM1157.5 13h6v6h-6zM1206 138.1h6v6h-6zM1186.1 138.1h6v6h-6zM1150.6 39.5h6v6h-6zM1114.8 138.1h6v6h-6zM1123.4 110.3h6v6h-6zM1129.1 93.9h6v6h-6zM1171.7 93.9h6v6h-6zM1177.7 110.3h6v6h-6zM1215.8 13h6v6h-6zM1234.9 13h6v6h-6zM1297.1 114.3h6v6h-6zM1292.7 13h6v6h-6zM1311 13h6v6h-6zM1311 138.1h6v6h-6zM1291.6 138.1h6v6h-6zM1229.8 36.6h6v6h-6zM1234.1 138.1h6v6h-6z"/></svg><svg class="sides__tall" viewBox="0 0 342 172" focusable="false"><path id="sides-t" class="sides__out" d="M30.4 84.1Q19.5 84.1 12.5 78.4Q5.5 72.7 4 63.3L14.1 60.8Q15.2 67.7 19.7 71.3Q24.2 74.9 30.7 74.9Q34.4 74.9 37.3 73.5Q40.3 72.1 42 69.5Q43.7 67 43.7 63.7Q43.7 60.3 41.9 58Q40 55.7 36.5 54Q33.1 52.2 28.4 50.4Q22.2 48 17.8 45.2Q13.3 42.5 10.9 38.7Q8.5 34.9 8.5 29.5Q8.5 24 11.2 19.8Q13.9 15.5 18.8 13.1Q23.7 10.7 30.1 10.7Q37 10.7 42.3 13.8Q47.6 16.9 50.8 23.1L42.5 28.1Q40.3 24.1 37.1 22Q33.9 19.8 29.7 19.8Q26.6 19.8 24.1 21Q21.7 22.2 20.3 24.4Q18.9 26.5 18.9 29.3Q18.9 32.2 20.5 34.4Q22.2 36.5 25.5 38.2Q28.9 39.9 33.8 41.8Q40.2 44.1 44.7 47Q49.1 49.8 51.5 53.6Q54 57.5 54 63.1Q54 69.2 51 74Q48 78.7 42.7 81.4Q37.4 84.1 30.4 84.1ZM56.1 82.9L83.7 12L91.7 12L119.3 82.9L108 82.9L87.8 27L67.5 82.9ZM72.4 67.2L75.6 57.9L99.8 57.9L103.2 67.2ZM124.8 82.9L124.8 12L135.2 12L135.2 82.9ZM146.9 82.9L146.9 12L193.7 12L193.7 21.3L157.3 21.3L157.3 42L188.9 42L188.9 51.3L157.3 51.3L157.3 82.9ZM249.3 84.3Q236.4 84.3 229.7 77.4Q222.9 70.6 222.9 57.3L222.9 12L233.2 12L233.2 56.1Q233.2 62.2 234.8 66.3Q236.3 70.5 239.9 72.7Q243.4 74.8 249.3 74.8Q255.2 74.8 258.8 72.6Q262.3 70.4 263.9 66.3Q265.4 62.2 265.4 56.1L265.4 12L275.7 12L275.7 56.8Q275.7 70.4 268.9 77.3Q262.2 84.3 249.3 84.3ZM286.8 82.9L286.8 12L308.7 12Q317 12 322.2 14.4Q327.5 16.9 330 21.4Q332.5 25.9 332.5 32.2Q332.5 41.3 327.2 46.5Q322 51.7 312.1 52.5Q310.3 52.6 308.1 52.6Q305.9 52.6 303.9 52.6L297.1 52.6L297.1 82.9ZM326.1 82.9L307.9 51.4L318.5 50.1L338 82.9ZM297.1 43.4L307.6 43.4Q311.9 43.4 315.1 42.3Q318.4 41.3 320.2 38.8Q322.1 36.4 322.1 32.3Q322.1 28 320.2 25.6Q318.4 23.3 315.1 22.3Q311.8 21.3 307.6 21.3L297.1 21.3ZM4 159.5L4 96.9L23.3 96.9Q30.7 96.9 35.3 99.1Q39.9 101.2 42.1 105.2Q44.4 109.2 44.4 114.7Q44.4 122.8 39.8 127.4Q35.1 132 26.4 132.7Q24.8 132.8 22.9 132.8Q20.9 132.8 19.1 132.8L13.1 132.8L13.1 159.5ZM38.7 159.5L22.6 131.7L32 130.6L49.2 159.5ZM13.1 124.7L22.4 124.7Q26.2 124.7 29 123.8Q31.9 122.8 33.5 120.7Q35.2 118.5 35.2 114.8Q35.2 111.1 33.5 109Q31.9 106.9 29 106Q26.1 105.1 22.4 105.1L13.1 105.1ZM55 159.5L55 96.9L96.4 96.9L96.4 105.1L64.2 105.1L64.2 123.5L93.7 123.5L93.7 131.6L64.2 131.6L64.2 151.4L96.4 151.4L96.4 159.5ZM104.2 159.5L104.2 96.9L113.4 96.9L113.4 123.2L143 123.2L143 96.9L152.1 96.9L152.1 159.5L143 159.5L143 131.7L113.4 131.7L113.4 159.5ZM162.4 159.5L162.4 96.9L175.9 96.9L194.5 145.1L192.9 145.1L211.5 96.9L224.9 96.9L224.9 159.5L215.7 159.5L215.7 107.6L216.5 107.7L198.1 154.2L189.2 154.2L170.8 107.7L171.6 107.6L171.6 159.5ZM229.7 159.5L254.1 96.9L261.1 96.9L285.5 159.5L275.5 159.5L257.7 110.2L239.8 159.5ZM244.1 145.6L246.9 137.4L268.3 137.4L271.3 145.6ZM290.4 159.5L290.4 96.9L299.9 96.9L331 147.7L328.9 147.7L328.9 96.9L338 96.9L338 159.5L328.3 159.5L297.3 108.7L299.5 108.7L299.5 159.5Z"/><path class="sides__arm" d="M30.4 84.1L19.5 84.1M4 63.3L5.5 72.7M14.1 60.8L15.2 67.7M30.7 74.9L24.2 74.9M28.4 50.4L33.1 52.2M28.4 50.4L22.2 48M30.1 10.7L23.7 10.7M30.1 10.7L37 10.7M50.8 23.1L47.6 16.9M42.5 28.1L40.3 24.1M33.8 41.8L28.9 39.9M33.8 41.8L40.2 44.1M54 63.1L54 57.5M54 63.1L54 69.2M30.4 84.1L37.4 84.1M249.3 84.3L236.4 84.3M222.9 57.3L222.9 70.6M233.2 56.1L233.2 62.2M249.3 74.8L243.4 74.8M249.3 74.8L255.2 74.8M265.4 56.1L265.4 62.2M275.7 56.8L275.7 70.4M249.3 84.3L262.2 84.3M308.7 12L317 12M332.5 32.2L332.5 25.9M332.5 32.2L332.5 41.3M312.1 52.5L322 51.7M23.3 96.9L30.7 96.9M44.4 114.7L44.4 122.8M26.4 132.7L35.1 132"/><path class="sides__knob" d="M17.9 84.1a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M3.9 72.7a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M13.6 67.7a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M22.6 74.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M31.5 52.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M20.6 48a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M22.1 10.7a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M35.4 10.7a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M46 16.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M38.7 24.1a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M27.3 39.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M38.6 44.1a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M52.4 57.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M52.4 69.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M35.8 84.1a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M234.8 84.3a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M221.3 70.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M231.6 62.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M241.8 74.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M253.6 74.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M263.8 62.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M274.1 70.4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M260.6 84.3a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M315.4 12a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M330.9 25.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M330.9 41.3a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M320.4 51.7a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M29.1 96.9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M42.8 122.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M33.5 132a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0"/><path class="sides__node" d="M28.4 82.1h4v4h-4zM2 61.3h4v4h-4zM12.1 58.8h4v4h-4zM28.7 72.9h4v4h-4zM41.7 61.7h4v4h-4zM26.4 48.4h4v4h-4zM6.5 27.5h4v4h-4zM28.1 8.7h4v4h-4zM48.8 21.1h4v4h-4zM40.5 26.1h4v4h-4zM27.7 17.8h4v4h-4zM16.9 27.3h4v4h-4zM31.8 39.8h4v4h-4zM52 61.1h4v4h-4zM54.1 80.9h4v4h-4zM81.7 10h4v4h-4zM117.3 80.9h4v4h-4zM106 80.9h4v4h-4zM85.8 25h4v4h-4zM65.5 80.9h4v4h-4zM70.4 65.2h4v4h-4zM73.6 55.9h4v4h-4zM97.8 55.9h4v4h-4zM101.2 65.2h4v4h-4zM122.8 10h4v4h-4zM133.2 10h4v4h-4zM133.2 80.9h4v4h-4zM144.9 80.9h4v4h-4zM144.9 10h4v4h-4zM191.7 10h4v4h-4zM191.7 19.3h4v4h-4zM155.3 19.3h4v4h-4zM155.3 40h4v4h-4zM186.9 40h4v4h-4zM186.9 49.3h4v4h-4zM155.3 49.3h4v4h-4zM155.3 80.9h4v4h-4zM247.3 82.3h4v4h-4zM220.9 55.3h4v4h-4zM220.9 10h4v4h-4zM231.2 10h4v4h-4zM231.2 54.1h4v4h-4zM247.3 72.8h4v4h-4zM263.4 54.1h4v4h-4zM263.4 10h4v4h-4zM273.7 10h4v4h-4zM273.7 54.8h4v4h-4zM284.8 80.9h4v4h-4zM284.8 10h4v4h-4zM306.7 10h4v4h-4zM330.5 30.2h4v4h-4zM310.1 50.5h4v4h-4zM295.1 50.6h4v4h-4zM295.1 80.9h4v4h-4zM324.1 80.9h4v4h-4zM336 80.9h4v4h-4zM295.1 41.4h4v4h-4zM305.6 41.4h4v4h-4zM320.1 30.3h4v4h-4zM305.6 19.3h4v4h-4zM295.1 19.3h4v4h-4zM2 157.5h4v4h-4zM2 94.9h4v4h-4zM21.3 94.9h4v4h-4zM42.4 112.7h4v4h-4zM24.4 130.7h4v4h-4zM11.1 130.8h4v4h-4zM11.1 157.5h4v4h-4zM36.7 157.5h4v4h-4zM47.2 157.5h4v4h-4zM20.4 122.7h4v4h-4zM33.2 112.8h4v4h-4zM20.4 103.1h4v4h-4zM11.1 103.1h4v4h-4zM53 94.9h4v4h-4zM94.4 94.9h4v4h-4zM62.2 103.1h4v4h-4zM62.2 121.5h4v4h-4zM91.7 121.5h4v4h-4zM62.2 149.4h4v4h-4zM94.4 149.4h4v4h-4zM102.2 157.5h4v4h-4zM111.4 94.9h4v4h-4zM111.4 121.2h4v4h-4zM141 121.2h4v4h-4zM141 94.9h4v4h-4zM150.1 94.9h4v4h-4zM150.1 157.5h4v4h-4zM141 157.5h4v4h-4zM111.4 157.5h4v4h-4zM160.4 157.5h4v4h-4zM160.4 94.9h4v4h-4zM173.9 94.9h4v4h-4zM192.5 143.1h4v4h-4zM209.5 94.9h4v4h-4zM222.9 94.9h4v4h-4zM222.9 157.5h4v4h-4zM213.7 157.5h4v4h-4zM213.7 105.6h4v4h-4zM196.1 152.2h4v4h-4zM187.2 152.2h4v4h-4zM168.8 105.7h4v4h-4zM169.6 157.5h4v4h-4zM252.1 94.9h4v4h-4zM283.5 157.5h4v4h-4zM273.5 157.5h4v4h-4zM255.7 108.2h4v4h-4zM237.8 157.5h4v4h-4zM242.1 143.6h4v4h-4zM244.9 135.4h4v4h-4zM266.3 135.4h4v4h-4zM269.3 143.6h4v4h-4zM288.4 94.9h4v4h-4zM297.9 94.9h4v4h-4zM329 145.7h4v4h-4zM326.9 94.9h4v4h-4zM336 94.9h4v4h-4zM336 157.5h4v4h-4zM326.3 157.5h4v4h-4zM295.3 106.7h4v4h-4zM297.5 157.5h4v4h-4z"/></svg></div>
+          <div class="sides__fill"><svg class="sides__wide" viewBox="0 0 1320 157" focusable="false"><use href="#sides-w"/></svg><svg class="sides__tall" viewBox="0 0 342 172" focusable="false"><use href="#sides-t"/></svg></div>
+          <canvas class="sides__dots"></canvas>
+          <div class="sides__line"><span>The part you see</span><i></i><span>The part that runs it</span></div>
+        </div>
+        <div class="grid grid--top about__grid">
+          <p class="about__big span-7">Most developers pick a side, front or back. Saif never could. He builds the page your customers see and everything working behind it: logins, payments, admin panels, the database. You only have to explain things once.</p>
+          <div class="span-4 start-9 about__side">
+            <p>Bring him an idea, even a messy one. He designs it, builds it and puts it online. I was a messy idea once.</p>
+            <p class="about__where t-label">He lives in Burewala, Pakistan. Most of his client work lives in Canada. I live in your browser.</p>
+            <div class="btn-row about__go"><a class="btn btn--primary" href="journey.html">His whole story</a><a class="btn btn--secondary" href="assets/saif-ur-rehman-cv.pdf" download="Saif-ur-Rehman-CV.pdf">Download his CV</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK: one page, taken apart. A web page of dots opens into its five layers as you scroll; the one in
+       turn lights up with its tools over it (assets/site/layers.js) -->
+  <section class="section ground-inverse layers" id="stack" data-layers aria-labelledby="stack-h">
+    <div class="layers__stage">
+      <canvas class="layers__dots" aria-hidden="true"></canvas>
+      <div class="wrap layers__in">
+        <h2 id="stack-h">Go on, look inside one of us.</h2>
+        <ol class="layers__list">
+          <li class="layer" data-layer="0"><button class="layer__name" type="button">Design</button><p class="layer__tools">Figma</p></li>
+          <li class="layer" data-layer="1"><button class="layer__name" type="button">Motion</button><p class="layer__tools">GSAP, Swiper</p></li>
+          <li class="layer" data-layer="2"><button class="layer__name" type="button">Style</button><p class="layer__tools">CSS, Sass, Tailwind CSS</p></li>
+          <li class="layer" data-layer="3"><button class="layer__name" type="button">Front end</button><p class="layer__tools">HTML, JavaScript, TypeScript, React, Redux, Vite, Webflow</p></li>
+          <li class="layer" data-layer="4"><button class="layer__name" type="button">Back end</button><p class="layer__tools">Node.js, Express, NestJS, MongoDB, PostgreSQL, SQLite, Git</p></li>
+        </ol>
+      </div>
+      <div class="chips" data-for="0" aria-hidden="true"><span class="chip" style="--d:0"><img src="assets/icons/figma.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span></div>
+      <div class="chips" data-for="1" aria-hidden="true"><span class="chip" style="--d:0"><img src="assets/icons/gsap.svg" alt="" width="26" height="26" loading="lazy" decoding="async" data-ink></span><span class="chip" style="--d:1"><img src="assets/site/swiper.png" alt="" width="26" height="26" loading="lazy" decoding="async"></span></div>
+      <div class="chips" data-for="2" aria-hidden="true"><span class="chip" style="--d:0"><img src="assets/icons/css.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:1"><img src="assets/icons/sass.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:2"><img src="assets/icons/tailwindcss.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span></div>
+      <div class="chips" data-for="3" aria-hidden="true"><span class="chip" style="--d:0"><img src="assets/icons/html-5.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:1"><img src="assets/icons/javascript.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:2"><img src="assets/icons/react.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:3"><img src="assets/icons/redux.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:4"><img src="assets/icons/vitejs.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:5"><img src="assets/icons/webflow.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span></div>
+      <div class="chips" data-for="4" aria-hidden="true"><span class="chip" style="--d:0"><img src="assets/icons/nodejs.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:1"><img src="assets/icons/mongodb.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:2"><img src="assets/icons/git-icon.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="chip" style="--d:3"><img src="assets/icons/github.svg" alt="" width="26" height="26" loading="lazy" decoding="async" data-ink></span></div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE: rows; on a desktop the row under the pointer shows its screenshot beside the cursor -->
+  <section class="section" id="archive" aria-labelledby="archive-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="archive-h">Baby photos.</h2>
+      </div>
+      <ul class="archive" data-archive>
+        <li><a class="archive__row" data-cursor="Open" aria-label="Vision Pro rebuild, 2024 (opens in a new tab)" href="https://leader437.github.io/Vision-pro/" target="_blank" rel="noopener" data-preview="assets/site/work/vision-pro-800.webp">
+          <span class="archive__thumb"><img src="assets/site/work/vision-pro-320.webp" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+          <span class="archive__name">Vision Pro rebuild</span><span class="archive__what">Apple's homework, copied on purpose to get good at GSAP</span><span class="archive__tools">HTML · SCSS · GSAP</span><span class="archive__year">2024</span><span class="archive__go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a class="archive__row" data-cursor="Open" aria-label="FitFreaks, 2023 (opens in a new tab)" href="https://leader437.github.io/FitFreaks/" target="_blank" rel="noopener" data-preview="assets/site/work/fitfreaks-800.webp">
+          <span class="archive__thumb"><img src="assets/site/work/fitfreaks-320.webp" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+          <span class="archive__name">FitFreaks</span><span class="archive__what">A gym site with a lot of parallax. We all had a phase.</span><span class="archive__tools">HTML · CSS · JavaScript</span><span class="archive__year">2023</span><span class="archive__go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a class="archive__row" data-cursor="Open" aria-label="Roby, 2023 (opens in a new tab)" href="https://sneakers-ecommerce-rose.vercel.app" target="_blank" rel="noopener" data-preview="assets/site/work/roby-800.webp">
+          <span class="archive__thumb"><img src="assets/site/work/roby-320.webp" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+          <span class="archive__name">Roby</span><span class="archive__what">A sneaker store for every major browser. He checked.</span><span class="archive__tools">HTML · CSS · JavaScript</span><span class="archive__year">2023</span><span class="archive__go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a class="archive__row" data-cursor="Open" aria-label="Coffee, 2023 (opens in a new tab)" href="https://coffee-theta-six.vercel.app/" target="_blank" rel="noopener" data-preview="assets/site/work/coffee-800.webp">
+          <span class="archive__thumb"><img src="assets/site/work/coffee-320.webp" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+          <span class="archive__name">Coffee</span><span class="archive__what">The first of us. Everyone starts with a coffee shop.</span><span class="archive__tools">HTML · CSS · JavaScript</span><span class="archive__year">2023</span><span class="archive__go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+      <img class="archive__preview" src="assets/site/work/vision-pro-800.webp" alt="" aria-hidden="true" width="400" height="250">
+    </div>
+  </section>
+</main>
+
+<!-- CLOSE + FOOTER -->
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <h2 id="close-h" class="close-title" data-scribble="talk">That's all of me. Now <a class="close-title__go" href="contact.html">talk</a> to him.</h2>
+      <div class="close__row">
+        <a class="close__email" href="mailto:connect.saifurrehman@gmail.com?subject=Project%20enquiry">connect.saifurrehman@gmail.com</a>
+        <div class="close__copy">
+          <button class="btn btn--primary" type="button" data-copy="connect.saifurrehman@gmail.com">Copy email</button>
+          <a class="btn btn--secondary" href="contact.html">Talk to Saif</a>
+          <span class="close__copied" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <!-- the sticker pit: what I build and what with, as stickers that drop in and pile up; drag and
+           throw them, sweep through them, click the floor to bump them (assets/site/sticker-pit.js) -->
+      <div class="pit" data-pit aria-hidden="true">
+        <p class="pit__hint t-label">Drag, throw, or click the floor. I don't mind.</p>
+        <div class="pit__s pit__s--cta" data-r="96" data-cursor="Email" data-href="mailto:connect.saifurrehman@gmail.com?subject=Project%20enquiry"><span>Email him &#8599;</span></div>
+        <div class="pit__s pit__s--sand" data-r="70" data-cursor="Drag"><span>Webflow</span></div>
+        <div class="pit__s pit__s--icon" data-r="58" data-cursor="Drag"><img class="ic" src="assets/icons/react.svg" alt="" width="40" height="36"><span>React</span></div>
+        <div class="pit__s pit__s--orange" data-r="62" data-cursor="Drag"><span>GSAP</span></div>
+        <div class="pit__s pit__s--outline" data-r="80" data-cursor="Drag"><span>Front to back</span></div>
+        <div class="pit__s pit__s--stone" data-r="74" data-cursor="Drag"><span>TypeScript</span></div>
+        <div class="pit__s pit__s--dark" data-r="54" data-cursor="Drag"><span>APIs</span></div>
+        <div class="pit__s pit__s--orange" data-r="78" data-cursor="Drag"><span>Landing pages</span></div>
+        <div class="pit__s pit__s--sand" data-r="74" data-cursor="Drag"><span>Databases</span></div>
+        <div class="pit__s pit__s--icon" data-r="56" data-cursor="Drag"><img class="ic" src="assets/icons/nodejs.svg" alt="" width="35" height="40"><span>Node.js</span></div>
+        <div class="pit__s pit__s--outline" data-r="76" data-cursor="Drag"><span>Admin panels</span></div>
+        <div class="pit__s pit__s--icon" data-r="54" data-cursor="Drag"><img class="ic ic-tall" src="assets/icons/figma.svg" alt="" width="27" height="40"><span>Figma</span></div>
+        <div class="pit__s pit__s--stone" data-r="58" data-cursor="Drag"><span>NestJS</span></div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <ul class="socials-row">
+        <li><a class="link" href="https://www.linkedin.com/in/saif-developer/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a class="link" href="https://github.com/Leader437" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a class="link" href="https://www.upwork.com/freelancers/~0127e549739810c4bb" target="_blank" rel="noopener">Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a class="link" href="https://wa.me/923046501042" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+      <a class="link footer__top" href="#top" data-top>Back to top <span aria-hidden="true">&uarr;</span></a>
+      <div class="footer__legal">
+        <span>&copy; 2026 Saif ur Rehman</span>
+        <span class="footer__clock">Burewala, Pakistan<span hidden> &middot; <time data-clock></time></span></span>
+        <span class="muted">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/site/dot-portrait.js?v=22" defer></script>
+<script src="assets/site/work.js?v=9" defer></script>
+<script src="assets/site/site.js?v=34" defer></script>
+<script src="assets/site/sticker-pit.js?v=6" defer></script>
+<script src="assets/site/cursor.js?v=21" defer></script>
+<script src="assets/site/text-motion.js?v=6" defer></script>
+<script src="assets/site/sides.js?v=1" defer></script>
+<script src="assets/site/layers.js?v=4" defer></script>
+<script src="assets/site/scribble.js?v=5" defer></script>
+<script src="assets/site/nav.js?v=4" defer></script>
+<script src="assets/site/mobile-menu.js?v=3" defer></script>
+</body>
+</html>

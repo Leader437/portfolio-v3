@@ -1,0 +1,43 @@
+# Local only: backups, test browser profiles, screenshots, editor settings
+/backups/
+/.taste-skill/
+/.impeccable/
+/.claude/
+/shots/
+
+# Early portrait experiment, replaced by assets/site/dot-portrait.js
+/dot-portrait-demo/
+/src/
+
+# Design kit parts the site does not load
+/assets/starter.html
+/assets/photos/
+/assets/objects/
+/assets/scenes/
+/assets/components/
+/assets/diagrams/
+/assets/backgrounds/
+/assets/icons/*/
+/assets/icons/demo.html
+/assets/icons/index.json
+/assets/layout/*
+!/assets/layout/layout.css
+!/assets/layout/layout.js
+/assets/motion/*
+!/assets/motion/motion.css
+!/assets/motion/motion.js
+/assets/effects/*
+!/assets/effects/fx.js
+/assets/ui/*
+!/assets/ui/base.css
+!/assets/ui/ui.js
+/assets/moments/*
+!/assets/moments/lib.js
+!/assets/moments/moments.js
+
+# System and secrets
+.env*
+node_modules/
+__pycache__/
+Thumbs.db
+.DS_Store
