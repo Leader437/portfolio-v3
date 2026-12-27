@@ -98,7 +98,7 @@ a.shotcard__in:focus-visible { outline: 2px solid #ff6a2b; outline-offset: 8px; 
 }
 
 /* ---- tablets and phones: the dots above, the words below */
-@media (max-width: 899px), (max-aspect-ratio: 95/100) {
+@media (max-width: 899px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 95/100) {
   .jny { --yt: 49svh; --railh: 60px; }
   .ch__copy { width: auto; max-width: 560px; }
   .ch__year, .odo { font-size: min(19vw, 10svh, 120px); }
@@ -111,12 +111,12 @@ a.shotcard__in:focus-visible { outline: 2px solid #ff6a2b; outline-offset: 8px; 
   .jny.is-live .shotcard { left: 50%; top: 28svh; width: min(84vw, 52svh); }
   .shotcard__cap { margin-top: 10px; font-size: 13px; } .shotcard__name { font-size: 17px; }
   .jny.is-live .rail { gap: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
-  .rail__years { font-size: 11px; }
+  .rail__years { font-size: 12px; }
   .ch--intro .ch__stage { padding-bottom: 20svh; }
   .jfoot__c { margin-left: 0; }
 }
 /* ---- short phones */
-@media (max-width: 899px) and (max-height: 719px) {
+@media (max-width: 899px) and (max-height: 719px) and (max-aspect-ratio: 5/4) {
   .jny { --yt: 40svh; }
   .ch__year, .odo { font-size: 8.4svh; }
   .ch__label { margin-top: 10px; font-size: 12px; } .ch h2 { margin-top: 4px; font-size: clamp(23px, 6.8vw, 30px); }
@@ -126,5 +126,24 @@ a.shotcard__in:focus-visible { outline: 2px solid #ff6a2b; outline-offset: 8px; 
   .jny.is-live .shotcard { top: 23.5svh; width: min(78vw, 41svh); }
   .shotcard__cap { margin-top: 6px; font-size: 12px; } .shotcard__name { font-size: 15px; }
 }
-@media (max-width: 899px) and (max-height: 599px) { .jny { --yt: 34svh; } .jny.is-live .shotcard { top: 20svh; width: 33svh; } }
+@media (max-width: 899px) and (max-height: 599px) and (max-aspect-ratio: 5/4) { .ch--intro .ch__stage { padding-bottom: 32svh; } .jny { --yt: 34svh; } .jny.is-live .shotcard { top: 20svh; width: 33svh; } }
+@media (max-width: 359px) { .rail__years { font-size: 11px; } .ch .btn-row { gap: 8px; } .ch .btn-row .btn { min-width: 0; padding-inline: 6px; font-size: 13px; } }
+/* ---- a phone held sideways: words left, dots right, as on a desk */
+@media (min-aspect-ratio: 5/4) and (max-height: 560px) {
+  .jny { --yt: clamp(56px, 15svh, 84px); --railh: 48px; }
+  .ch__copy { width: min(47%, 500px); }
+  .ch__year, .odo { font-size: clamp(40px, 13svh, 72px); }
+  .ch__label { margin-top: 8px; font-size: 12px; } .ch h2 { margin-top: 4px; font-size: clamp(20px, 5.8svh, 30px); }
+  .ch__text { margin-top: 6px; font-size: clamp(13px, 3.4svh, 15px); line-height: 1.45; }
+  .ch__list { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; font-size: 12px; } .ch__list li { padding: 2px 0; border: 0; }
+  .ch .btn-row { margin-top: 10px; gap: 8px; flex-wrap: nowrap; } .ch .btn-row .btn { min-height: 40px; height: 40px; padding-inline: 14px; }
+  .ch--intro h1 { font-size: clamp(40px, 16svh, 80px); } .ch--intro .ch__stage { padding: 88px 0 calc(var(--railh) + 12px); align-items: flex-start; } .ch--intro .ch__text { margin-top: 12px; }
+  .jny.is-live .shotcard { width: min(44vw, 82svh); top: 47%; } .shotcard__cap { margin-top: 6px; font-size: 12px; } .shotcard__name { font-size: 16px; }
+  .rail { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+}
+/* ---- a large monitor */
+@media (min-width: 2200px) {
+  .ch__copy { width: min(38%, 660px); } .ch__text { font-size: 20px; } .ch__label, .ch__list { font-size: 17px; } .ch__list { max-width: 520px; } .ch h2 { font-size: 62px; } .ch__year, .odo { font-size: 240px; } .ch--intro h1 { font-size: clamp(54px, min(11.4vw, 17svh), 230px); }
+  .jny.is-live .shotcard { width: min(44vw, 1060px, 92svh); } .rail__years, .shotcard__cap { font-size: 15px; } .shotcard__name { font-size: 26px; }
+}
 @media (prefers-reduced-motion: reduce) { .jny__dots, .shotcard__pic video, .shotcard__pic img { transition: none; } }

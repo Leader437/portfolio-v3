@@ -17,7 +17,7 @@ window.buildWork = (mm) => {
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   const out = (t) => 1 - (1 - t) ** 3;
 
-  mm.add({ ok: "(min-height: 600px) and (prefers-reduced-motion: no-preference), (min-width: 1024px) and (min-height: 440px) and (prefers-reduced-motion: no-preference)", phone: "(max-width: 767px)" }, (ctx) => {
+  mm.add({ ok: "(min-height: 600px) and (prefers-reduced-motion: no-preference), (min-width: 780px) and (min-height: 340px) and (prefers-reduced-motion: no-preference)", phone: "(max-width: 767px)" }, (ctx) => {
     if (!ctx.conditions.ok) return;
     const phone = ctx.conditions.phone;
     const stage = work.querySelector(".work__stage"), board = work.querySelector(".work__board"), head = work.querySelector(".work__head");
@@ -51,15 +51,17 @@ window.buildWork = (mm) => {
       work.classList.remove("work--beside"); side = 0;
       let top = phone ? 92 : 104; const wide = phone ? 0 : min(740, W - 56), foot = phone ? 24 : 34;
       // the text is measured first; the picture takes what is left
-      fw = phone ? W - 40 : W < 1024 ? W - 72 : min(W * 0.56, 1080);
+      fw = phone ? W - 40 : W < 1024 ? W - 72 : min(W * 0.56, max(1080, W * 0.5));
       infos.forEach((e) => { e.style.width = max(fw, wide) + "px"; });
       let text = max(...infos.map((e) => e.offsetHeight)), gap = phone ? 22 : 26;
       fh = fw / 1.6;
       // a short, wide window (a laptop at 150%): under the picture the text would leave it tiny, so it stands beside it
-      const tw = clamp(W * 0.3, 320, 420), beside = innerWidth >= 1024 && H - top - foot - text - gap < 340;
+      const tw = clamp(W * 0.3, 280, 420), low = H < 480, head2 = low ? 60 : 92, side2 = (low ? 40 : 52) + tw;
+      const wideBeside = min(W - (W < 1000 ? 76 : 112) - side2, (H - head2 - (low ? 30 : 56)) * 1.6, 1080), room = H - top - foot - text - gap;
+      const beside = innerWidth >= 780 && room < 340 && (room < 200 || wideBeside > min(fw, room * 1.6));
       if (beside) {
         work.classList.add("work--beside"); infos.forEach((e) => { e.style.width = tw + "px"; });
-        side = 52 + tw; top = 92; gap = text = 0; fw = min(W - 112 - side, (H - top - 56) * 1.6, 1080); fh = fw / 1.6;
+        side = side2; top = head2; gap = text = 0; fw = wideBeside; fh = fw / 1.6;
       } else if (fh > H - top - foot - text - gap) { fh = max(phone ? 150 : 200, H - top - foot - text - gap); if (!phone) fw = max(fh * 1.6, min(fw, wide)); }
       top += max(0, H - top - foot - fh - gap - text) * (phone ? 0.3 : 0.5);        // room to spare: the block moves toward the middle
       const dx = phone ? W * 1.02 : fw + side + max(W * 0.12, 120), dy = min(H, fh + gap + text + (phone ? 90 : 170));
@@ -68,7 +70,7 @@ window.buildWork = (mm) => {
       spots.forEach((p, i) => {
         const pic = shots[i], w = phone ? fw : min(fw, fh * 1.6); p.w = w; p.h = fh;
         pic.style.cssText = `width:${w}px;height:${fh}px;left:${p.x - w / 2}px;top:${p.y - fh / 2 + lift}px`;
-        if (beside) { infos[i].style.left = p.x + w / 2 + 52 + "px"; infos[i].style.top = p.y + lift - infos[i].offsetHeight / 2 + "px"; }
+        if (beside) { infos[i].style.left = p.x + w / 2 + side - tw + "px"; infos[i].style.top = p.y + lift - infos[i].offsetHeight / 2 + "px"; }
         else { infos[i].style.width = max(w, wide) + "px"; infos[i].style.left = p.x - max(w, wide) / 2 + "px"; infos[i].style.top = p.y + fh / 2 + lift + gap + "px"; }
         p.fy = p.y + lift;
       });
@@ -77,6 +79,7 @@ window.buildWork = (mm) => {
       head.style.width = (phone ? W * 0.62 : W * 0.4) / s + "px"; head.style.setProperty("--h2", (phone ? W * 0.108 : min(W * 0.046, 84)) / s + "px");
       head.style.top = lift + "px";
       dpr = min(devicePixelRatio || 1, 1.5); dots.width = round(W * dpr); dots.height = round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      map.classList.toggle("is-tight", phone && top < 140);
       const mw = map.clientWidth, mh = map.clientHeight, bw = 2 * dx + fw * 1.25, bh = 2 * dy + fh * 1.5; mapK = min(mw / bw, mh / bh); mapB = { x: mw / 2, y: mh / 2 - lift * mapK };
       picks.forEach((b, i) => { const p = spots[i]; b.style.cssText = `left:${mapB.x + p.x * mapK}px;top:${mapB.y + p.fy * mapK}px;width:${p.w * mapK}px;height:${fh * mapK}px`; });
       dirty = true;
@@ -121,6 +124,7 @@ window.buildWork = (mm) => {
       g.globalAlpha = 1;
     };
 
+    const keep = window.keepFilm || ((url) => Promise.resolve(url));   // warm.js: films come whole, ahead of the visitor
     const films = shots.map((s) => { const v = s.querySelector("video"); if (v) { v.muted = true; v.addEventListener("playing", () => s.classList.add("is-moving")); } return v; });
     const choose = (i) => {
       if (i === at) return; at = i;
@@ -131,7 +135,11 @@ window.buildWork = (mm) => {
         if (!v) return;
         clearTimeout(v.wait);
         // the sharp still first, then the site moves; left behind, it is the still again
-        if (k === i) { if (!v.src) v.src = v.dataset.src; v.wait = setTimeout(() => v.play().catch(() => {}), 900); }
+        if (k === i) {
+          const from = performance.now();
+          keep(v.dataset.src, true).then((u) => { if (at !== k) return; if (!v.src) v.src = u; v.wait = setTimeout(() => v.play().catch(() => {}), max(0, 900 - (performance.now() - from))); });
+          const next = films.slice(k + 1).find(Boolean); if (next && keep.ahead) keep(next.dataset.src);
+        }
         else if (v.src) { shots[k].classList.remove("is-moving"); v.wait = setTimeout(() => { v.pause(); v.currentTime = 0; }, 500); }
       });
     };

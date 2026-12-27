@@ -34,9 +34,15 @@
   let vh = 1, narrow = false, dirty = true;
   const measure = () => {
     vh = chapters[0].el.querySelector(".ch__stage").offsetHeight || innerHeight;
-    narrow = innerWidth < 900 || innerWidth / innerHeight < 0.95;
+    narrow = (innerWidth < 900 && innerWidth / innerHeight < 1.25) || innerWidth / innerHeight < 0.95;   // as in journey.css
     const base = jny.getBoundingClientRect().top + scrollY;
-    chapters.forEach((c) => { c.top = base + c.el.offsetTop; c.len = c.el.offsetHeight - vh; });
+    const railh = jny.querySelector(".rail").offsetHeight;
+    chapters.forEach((c) => {
+      c.top = base + c.el.offsetTop; c.len = c.el.offsetHeight - vh;
+      const s = c.el.querySelector(".ch__stage").getBoundingClientRect(), r = c.copy.getBoundingClientRect(), year = c.copy.querySelector(".ch__year");
+      c.room = clamp((vh - railh - (r.bottom - s.top)) / vh, 0, 0.38);   // between its last line and the row of years
+      c.under = year ? year.offsetHeight + 2 : 0;                        // where its words start, below the big year
+    });
     root.setProperty("--sbw", innerWidth - document.documentElement.clientWidth + "px");
     if (dots) dots.resize();
     dirty = true;
@@ -61,7 +67,12 @@
   const film = (c, on) => {
     const v = c.video; if (!v || c.on === on) return; c.on = on;
     if (!on) { v.pause(); return; }
-    if (!v.src) { v.src = v.dataset.src; v.addEventListener("playing", () => v.classList.add("is-on"), { once: true }); }
+    if (!v.src) {
+      if (v.asked) return; v.asked = true;
+      v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+      (window.keepFilm || ((url) => Promise.resolve(url)))(v.dataset.src, true).then((u) => { v.src = u; if (c.on) v.play().catch(() => { c.on = null; }); });
+      return;
+    }
     v.play().catch(() => { c.on = null; });
   };
 
@@ -100,9 +111,13 @@
     chapters.forEach((c, k) => {
       const into = (y - c.top) / vh;                       // 0 when its stage takes hold
       const out = (y - c.top - c.len) / vh;                // above 0 when it lets go
-      const o = Math.min(k ? smooth(-0.42, -0.08, into) : 1, k === last ? 1 : 1 - smooth(0.02, 0.34, out));
+      const from0 = -c.room - 0.04;                        // coming in, the words show once they are clear of the row of years
+      const o = Math.min(k ? smooth(from0, Math.max(-0.08, from0 + 0.2), into) : 1, k === last ? 1 : 1 - smooth(0.02, 0.34, out));
       c.copy.style.setProperty("--o", o.toFixed(3));
       c.copy.style.visibility = o < 0.01 ? "hidden" : "visible";
+      // leaving, they slip away under the big year, not over it
+      const cut = c.under && k !== last && out > 0 && out < 0.5 ? c.under + out * vh : 0;
+      if (cut !== c.cut) { c.cut = cut; const g = cut ? `linear-gradient(transparent ${cut.toFixed(1)}px, #000 ${(cut + 22).toFixed(1)}px)` : ""; c.copy.style.maskImage = g; c.copy.style.webkitMaskImage = g; }
       if (!c.cards.length) return;
       const lead = leadOf(k), step = 0.62;
       const run = into - lead, n = c.cards.length;

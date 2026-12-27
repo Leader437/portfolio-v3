@@ -100,7 +100,7 @@ main > section.hero--portrait { padding-bottom: 0; overflow: clip;
 }
 .hero-portrait noscript img, .hero-portrait > img { width: 100%; height: 100%; object-fit: contain; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px) and (max-aspect-ratio: 5/4), (max-width: 1023px) and (min-height: 561px) {
   .hero--portrait h1.hero-title { mix-blend-mode: normal; }
   main > section.hero--portrait { height: auto; min-height: 100svh; }   /* the portrait keeps its size; the hero grows instead */
   main > section.hero--portrait > .wrap { height: auto; }
@@ -186,7 +186,9 @@ main > section.hero--portrait { padding-bottom: 0; overflow: clip;
 .work__pick:hover { background: #f5f5f4; } .work__pick[aria-current] { background: var(--orange-lit); }
 .work__pick:focus-visible { outline: 2px solid #f5f5f4; outline-offset: 2px; }
 .work__eye { position: absolute; left: 0; top: 0; border: 1.5px solid var(--orange-lit); pointer-events: none; }
-@media (max-width: 767px) { .work__map { display: none; } .work__cursor b { left: auto; right: -6px; top: 26px; border-radius: 10px 3px 10px 10px; } }
+@media (max-width: 1199px) { .work__map { right: 16px; top: 16px; width: 104px; height: 76px; } }
+@media (max-width: 767px) { .work__map { right: 20px; top: 76px; width: 76px; height: 54px; pointer-events: none; } .work__map.is-tight { display: none; } }
+@media (max-width: 1023px) { .work--board:not(.work--beside) .work__cursor b { left: auto; right: -6px; top: 26px; border-radius: 10px 3px 10px 10px; } }
 
 /* ============================================================================
    ABOUT: the name, half drawn and half built (assets/site/sides.js); the words under it
@@ -256,7 +258,7 @@ main > section.layers.is-live { height: 420svh; }
 .chip::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 34px; background: linear-gradient(#f5f5f4, transparent); opacity: .5; }
 .chip img { display: block; box-sizing: border-box; width: 52px; height: 52px; padding: 10px; object-fit: contain; border-radius: 12px; background: #f5f5f4; scale: .6; translate: 0 14px; transition: scale .5s cubic-bezier(.22, 1, .36, 1), translate .5s cubic-bezier(.22, 1, .36, 1); }
 .chip.is-on img { scale: 1; translate: 0 0; transition-delay: calc(.1s + var(--d) * .05s); }
-@media (max-width: 899px), (max-aspect-ratio: 95/100) {
+@media (max-width: 899px) and (max-aspect-ratio: 5/4), (max-aspect-ratio: 95/100) {
   main > section.layers.is-live { height: 380svh; }
   .layers__in { padding: calc(var(--nav) + 12px) 0 20px; justify-content: flex-start; gap: 0; }
   .layers__list { max-width: none; width: 100%; }
@@ -267,7 +269,7 @@ main > section.layers.is-live { height: 420svh; }
   .chip { padding-bottom: 20px; } .chip::after { height: 20px; }
   .chip img { width: 38px; height: 38px; padding: 9px; border-radius: 9px; }
 }
-@media (max-width: 899px) and (max-height: 719px) { .chip { padding-bottom: 12px; } .chip::after { height: 12px; } .chip img { width: 28px; height: 28px; padding: 6px; border-radius: 7px; } }
+@media (max-width: 899px) and (max-height: 719px) and (max-aspect-ratio: 5/4) { .chip { padding-bottom: 12px; } .chip::after { height: 12px; } .chip img { width: 28px; height: 28px; padding: 6px; border-radius: 7px; } }
 @media (min-width: 640px) and (max-aspect-ratio: 95/100) { .layers.is-live .layers__list { top: 56svh; } }
 @media (prefers-reduced-motion: reduce) {
   main > section.layers.is-live { height: 100svh; }
@@ -298,12 +300,12 @@ a.archive__row:hover .archive__thumb img, a.archive__row:focus-visible .archive_
   opacity: 0; visibility: hidden; z-index: 3; box-shadow: 0 24px 48px -24px rgba(28, 25, 23, .35);
 }
 @media (max-width: 1023px) {
-  .archive__row { grid-template-columns: 96px minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: 4px; }
-  .archive__thumb { grid-column: 1; grid-row: 1 / span 2; }
+  .archive__row { grid-template-columns: 96px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; row-gap: 4px; }
+  .archive__thumb { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
   .archive__name { grid-column: 2; grid-row: 1; }
   .archive__year { grid-column: 3; grid-row: 1; }
   .archive__what { grid-column: 2 / -1; grid-row: 2; }
-  .archive__tools { display: none; }
+  .archive__tools { grid-column: 2 / -1; grid-row: 3; }
   .archive__preview { display: none; }
 }
 @media (max-width: 639px) { .archive__row { grid-template-columns: 72px minmax(0, 1fr) auto; } .archive__what { font-size: 13px; } }
@@ -399,7 +401,7 @@ input, textarea { caret-color: var(--action); }
 /* its outline in the hero's ground covers the letters from the first frame, also while the dots are still on
    their way (light dots alone cannot hide light letters, so the headline would seem to be in front) */
 .hero-portrait::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--bg);
-  -webkit-mask: url("portrait-dither.png") 50% 50% / contain no-repeat; mask: url("portrait-dither.png") 50% 50% / contain no-repeat; }
+  -webkit-mask: url("portrait-dither.webp") 50% 50% / contain no-repeat; mask: url("portrait-dither.webp") 50% 50% / contain no-repeat; }
 
 /* ============================================================================
    PROCESS: the page that draws itself. A sketch of a site in paper hairlines,
@@ -728,3 +730,41 @@ footer#contact.closing { padding-top: var(--pad-light); }
 .close-title__go { color: inherit; text-decoration: none; transition: color .25s ease; }
 .close-title__go:is(:hover, :focus-visible) { color: var(--orange-lit); }
 .close-title__go:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+/* ============================================================================
+   EVERY SCREEN: what the sizes between and beyond the usual ones need
+   ========================================================================== */
+/* a link's line sits under its words, however tall the finger's area around them is */
+html:not([data-motion="off"]) body .link.link.link, html:not([data-motion="off"]) body .link.link.link:is(:hover, :focus-visible) { background-position: 0 calc(50% + .82em), 0 calc(50% + .82em); }
+@media (pointer: coarse) { .link { min-height: 44px; } }
+.layer__name { position: relative; } .layer__name::after { content: ""; position: absolute; inset: -9px -12px; }
+@media (max-width: 379px) { .close__email { font-size: 5.4vw; } .way__what { font-size: 3.8vw; } }
+/* a small phone: all five layers fit, to the last line */
+@media (max-width: 899px) and (max-height: 640px) and (max-aspect-ratio: 5/4) {
+  .layers.is-live .layers__list { top: 47svh; } .layer { padding: 2px 0; } .layer__name { font-size: 21px; } .layer__tools { font-size: 12px; line-height: 1.3; }
+}
+/* the hero's two buttons are one pair: the same width, stacked or side by side (a phone has them full width already) */
+@media (min-width: 640px) { .hero-actions > .btn { min-width: 190px; } }
+@media (min-width: 640px) and (max-width: 740px), (min-width: 1024px) and (max-width: 1100px) { .hero-actions > .btn { min-width: 168px; padding-inline: 12px; } }   /* clear of the portrait's shoulder */
+/* a phone held sideways */
+@media (min-aspect-ratio: 5/4) and (max-height: 560px) {
+  .layers__in { padding: 62px 0 16px; gap: 8px; } .layers h2 { font-size: clamp(22px, 6.4svh, 34px); }
+  .layer { padding: clamp(2px, .9svh, 5px) 0; } .layer__name { font-size: clamp(19px, 5.2svh, 28px); } .layer__tools { margin-top: 2px; font-size: 12px; line-height: 1.3; }
+  .chip { padding-bottom: 14px; } .chip::after { height: 14px; } .chip img { width: 32px; height: 32px; padding: 7px; border-radius: 8px; }
+}
+@media (max-width: 1023px) and (min-aspect-ratio: 5/4) and (max-height: 560px) {
+  main > section.hero--portrait { padding-top: 80px; --hpadb: 16px; } .hero--portrait .hero__lead { font-size: 14px; line-height: 1.5; } .hero-stage { margin-top: 0; }
+}
+@media (max-height: 479px) {
+  .work--beside .project__info { row-gap: 8px; } .work--beside .project__info .project__name { font-size: 27px; } .work--beside .project__info > p { font-size: 13px; line-height: 1.5; } .work--beside .project__facts { gap: 2px; }
+  .work--board .work__map { right: 14px; top: 10px; width: 84px; height: 56px; }
+}
+/* a large monitor: the page grows with it instead of standing small in the middle */
+@media (min-width: 1800px) { :root { --container: min(74vw, 1760px); } }
+@media (min-width: 2200px) {
+  .hero--portrait .hero-notice, .hero--portrait .hero__lead { font-size: 20px; } .hero--portrait { --ht: clamp(42px, 8vw, 168px); }
+  main > section.hero--portrait { --ht: 168px; --ph: min(80svh, 1080px, calc(100svh - var(--nav) - 1.58 * var(--ht))); }
+  .project__info > p, .draw__step p, .about__side, .layer__tools, .archive__what { font-size: 18px; }
+  .draw__step h3 { font-size: 28px; } .archive__name { font-size: 32px; } .archive__tools, .archive__year, .project__facts p, .footer__legal { font-size: 16px; }
+  .about__big { font-size: 46px; } .footer ul.socials-row { font-size: 18px; }
+}

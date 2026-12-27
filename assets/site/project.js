@@ -9,8 +9,7 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   // a film is fetched whole (about 1 MB) and played from memory: then every jump in it is instant, on any host
-  const kept = {};
-  window.pjFilm = (url) => (kept[url] ||= fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => URL.createObjectURL(b)).catch(() => url));
+  window.pjFilm = (url) => (window.keepFilm ? window.keepFilm(url, true) : Promise.resolve(url));   // warm.js
   document.querySelectorAll("[data-toy]").forEach((e) => { e.hidden = false; });
   if (reduced) return;
 

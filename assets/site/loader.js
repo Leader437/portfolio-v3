@@ -16,7 +16,7 @@
   const DROP = 0.86, BOUNCE = 0.76, LANDINGS = 3, FLY = 1.95;   // seconds, and how many landings at least
   const CALM = 0.75, LATE = 1.3;                           // the waves run at this pace; the words wait this much longer for the dots
   const SLOWEST = 6000;                                    // ms: the page never waits longer than this
-  const SRC = "assets/site/portrait-dither.png";
+  const SRC = "assets/site/portrait-dither.webp";
 
   const VERT = `
   attribute vec4 a, b; attribute vec2 l, h;                // a: loose place, chances; b: kind, how far out, place in the ball; l: place on the surface; h: in the portrait

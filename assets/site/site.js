@@ -11,7 +11,7 @@
   const portraitBox = document.getElementById("portrait");
   if (portraitBox && window.DotPortrait) {
     DotPortrait.create(portraitBox, {
-      src: "assets/site/portrait-dither.png",
+      src: "assets/site/portrait-dither.webp",
       repelRadius: 80,
       intro: !document.documentElement.classList.contains("ld-on"), // the loader flies its own dots into place
       blockTouchScroll: false, // vertical swipes keep scrolling the page on a phone

@@ -99,13 +99,18 @@
   const WIRES = [[-0.7, -0.45], [0.7, -0.45], [0.7, 0.48], [-0.7, 0.48], [0.05, 0]];   // what runs between the layers
 
   const count = innerWidth < 900 ? 17000 : 32000, STRIDE = 7;
-  const data = new Float32Array(count * STRIDE);
-  for (let i = 0; i < count; i++) {
+  let sown = false;
+  const sow = () => {                                    // 32000 dots take a moment: not while the page opens
+    if (sown) return; sown = true;
+    const data = new Float32Array(count * STRIDE);
+    for (let i = 0; i < count; i++) {
     let p, l;
     if (i % 24 === 0) { const w = WIRES[floor(rnd() * WIRES.length)]; p = [w[0], rnd(), w[1], 1]; l = 5; }
     else { l = i % L; p = LAYERS[l](); }
     data.set([...p, l, rnd(), rnd()], i * STRIDE);
-  }
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  };
 
   const VERT = `precision highp float;
     attribute vec4 p; attribute vec3 q;                   // q: layer, two random numbers
@@ -141,7 +146,7 @@
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn("Layers are off:", gl.getProgramInfoLog(prog)); return; }
   gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   [["p", 4, 0], ["q", 3, 16]].forEach(([n, s, o]) => { const a = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, s, gl.FLOAT, false, STRIDE * 4, o); });
   gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const U = {}; ["m", "off", "ends", "view", "mouse", "shift", "time", "gather", "wires", "size", "low"].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
@@ -155,7 +160,7 @@
   let from = 0, to = 1;                                  // on a phone: the room between the heading and the list
   let W = 1, H = 1, top = 0, run = 1, tall = false, dpr = 1, dirty = true;
   const measure = () => {
-    W = stage.clientWidth; H = stage.clientHeight; dpr = min(1.5, devicePixelRatio || 1); tall = W < 900 || W < H * 0.95;
+    W = stage.clientWidth; H = stage.clientHeight; dpr = min(1.5, devicePixelRatio || 1); tall = (innerWidth < 900 && innerWidth < innerHeight * 1.25) || innerWidth < innerHeight * 0.95;   // as in site.css
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
     run = max(1, root.offsetHeight - H); dirty = true;
     from = head.offsetTop + head.offsetHeight + (H < 720 ? 24 : 26); to = list.offsetTop - 6;
@@ -199,7 +204,7 @@
     raf = seen ? requestAnimationFrame(frame) : 0;
     const dt = min(0.05, (now - prev) / 1000 || 0); prev = now;
     if (reduced && !dirty) return;
-    dirty = false; time += reduced ? 0 : dt;
+    dirty = false; time += reduced ? 0 : dt; sow();
     top = root.getBoundingClientRect().top;
     const p = reduced ? 0.5 : clamp(-top / run), gather = reduced ? 1 : smooth(H * 0.85, H * 0.08, top);
     const open = reduced ? 1 : smooth(0.02, 0.15, p) * (1 - smooth(0.88, 0.98, p));
@@ -248,4 +253,5 @@
     });
   };
   new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { prev = performance.now(); dirty = true; raf = requestAnimationFrame(frame); } }, { rootMargin: "20% 0px" }).observe(root);
+  setTimeout(() => (window.requestIdleCallback || setTimeout)(sow), 5000);
 })();

@@ -86,3 +86,5 @@
   .blank > * { scroll-margin-top: 340px; }
 }
 @media (prefers-reduced-motion: reduce) { .blank, .way, .way__name, .way__go, .tell__frame .work__cursor { transition: none; } }
+/* a finger gets a taller target than the line of text shows */
+@media (pointer: coarse) { .blank:not(.blank--long) > :is(input, select) { inset: -8px 0; height: calc(100% + 16px); } }

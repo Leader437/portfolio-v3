@@ -19,10 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Code+Pro:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="preload" as="image" href="assets/site/portrait-dither.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/system.css?v=1">
+<link rel="stylesheet" href="assets/motion/motion.css?v=1">
+<link rel="stylesheet" href="assets/layout/layout.css?v=1">
+<link rel="stylesheet" href="assets/icons/icon.css?v=1">
 <style>
 :root {
   /* palette: warm stone and orange, after the inspiration site (sand, dark brown, light stone, orange) */
@@ -42,8 +43,8 @@
   --display-tracking-xl: -0.05em;
 }
 </style>
-<link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="assets/site/site.css?v=82">
+<link rel="stylesheet" href="assets/vendor/lenis.css?v=1">
+<link rel="stylesheet" href="assets/site/site.css?v=83">
 <script>
 // the loader plays on the first page of a visit and on a reload; otherwise the hero makes its usual entrance
 (() => {
@@ -58,7 +59,7 @@
   if (play) c.add('ld-on'); else window.ldOff();
 })();
 </script>
-<script src="assets/site/loader.js?v=12" onerror="ldOff()"></script>
+<script src="assets/site/loader.js?v=13" onerror="ldOff()"></script>
 </head>
 <body>
 <!-- type: service (a freelance developer people hire)
@@ -136,7 +137,7 @@
         <div class="hero-stage">
           <p class="hero__lead">He builds pages like me, and the systems behind them that nobody claps for. I get the compliments. He gets the bugs.</p>
           <div class="hero-portrait" id="portrait" data-cursor-native role="img" aria-label="Dotted portrait of Saif ur Rehman">
-            <noscript><img src="assets/site/portrait-dither.png" alt=""></noscript>
+            <noscript><img src="assets/site/portrait-dither.webp" alt=""></noscript>
           </div>
           <div class="btn-row hero-actions">
             <a class="btn btn--primary" href="contact.html">Talk to Saif<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -437,21 +438,21 @@
   </div>
 </footer>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/SplitText.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
+<script type="module" src="assets/system.js?v=1"></script>
+<script type="module" src="assets/motion/motion.js?v=1"></script>
+<script src="assets/site/warm.js?v=1" defer></script>
+<script src="assets/vendor/gsap.min.js?v=1" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=1" defer></script>
+<script src="assets/vendor/SplitText.min.js?v=1" defer></script>
+<script src="assets/vendor/lenis.min.js?v=1" defer></script>
 <script src="assets/site/dot-portrait.js?v=22" defer></script>
-<script src="assets/site/work.js?v=11" defer></script>
-<script src="assets/site/site.js?v=35" defer></script>
+<script src="assets/site/work.js?v=12" defer></script>
+<script src="assets/site/site.js?v=36" defer></script>
 <script src="assets/site/sticker-pit.js?v=6" defer></script>
 <script src="assets/site/cursor.js?v=23" defer></script>
 <script src="assets/site/text-motion.js?v=6" defer></script>
 <script src="assets/site/sides.js?v=1" defer></script>
-<script src="assets/site/layers.js?v=4" defer></script>
+<script src="assets/site/layers.js?v=5" defer></script>
 <script src="assets/site/scribble.js?v=5" defer></script>
 <script src="assets/site/nav.js?v=4" defer></script>
 <script src="assets/site/mobile-menu.js?v=3" defer></script>
