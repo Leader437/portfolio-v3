@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbex, the site that judges your grill | Saif ur Rehman</title>
+<meta name="description" content="A website for a barbecue cleaning company in Whistler, Canada. It starts dirty. Bring a brush.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barbex, the site that judges your grill">
+<meta property="og:description" content="A website for a barbecue cleaning company in Whistler, Canada. It starts dirty. Bring a brush.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#3a3938">
+<!-- <link rel="canonical" href="https://[your domain]/"> : add once the site has its domain -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="service">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Code+Pro:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  /* palette: warm stone and orange, after the inspiration site (sand, dark brown, light stone, orange) */
+  --p-bg: #f5f5f4; --p-surface: #e7e5e4; --p-ink: #1c1917; --p-muted: #6f6a66;
+  --p-accent: #f54900; --p-accent-ink: #ffffff; --p-action: #f54900; --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1917; --p-inv-surface: #292524; --p-inv-ink: #f5f5f4; --p-inv-muted: #a6a09b;
+  --p-inv-accent: #f5f5f4; --p-inv-accent-ink: #1c1917; --p-inv-action: #f5f5f4; --p-inv-action-ink: #1c1917;
+  --orange-lit: #ff6a2b;      /* the orange on the dark grounds */
+  --orange-soft: #ff8c5a;
+  /* type: after the inspiration site's Saans (a paid face; Hanken Grotesk is the free one closest to it)
+     and Office Code Pro (built on Source Code Pro). With a Saans licence, its @font-face makes it lead. */
+  --font-display: "Saans", "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --font-mono: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.05em;
+}
+</style>
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/site/site.css?v=81">
+<script>
+// the loader plays on the first page of a visit and on a reload; otherwise the hero makes its usual entrance
+(() => {
+  const c = document.documentElement.classList;
+  window.ldOff = () => { c.remove('ld-on'); c.add('m-enter'); setTimeout(() => c.add('m-enter-done'), 700); };
+  let play = false;
+  try {
+    const how = performance.getEntriesByType('navigation')[0]?.type;
+    play = !matchMedia('(prefers-reduced-motion: reduce)').matches && how !== 'back_forward' && (how === 'reload' || !sessionStorage.getItem('ld'));
+    sessionStorage.setItem('ld', '1');
+  } catch { /* no storage: no loader */ }
+  if (play) c.add('ld-on'); else window.ldOff();
+})();
+</script>
+<script src="assets/site/loader.js?v=12" onerror="ldOff()"></script>
+<link rel="stylesheet" href="assets/site/project.css?v=9">
+<link rel="stylesheet" href="assets/site/try/scrub.css?v=9">
+<noscript><style>.pj .toy{display:none}</style></noscript>
+</head>
+<body class="ppage" style="--g:#3a3938;--gi:#faf6f0;--a:#ff7a59;--ai:#221d1b;--k:0.288">
+<header class="nav nav--tone is-top">
+  <!-- one bar in the middle, the logo at its heart: assets/site/nav.js -->
+  <span class="nav__glass" aria-hidden="true"></span>
+  <svg class="nav__edge" aria-hidden="true"><path/></svg>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <nav class="nav__row" id="site-nav" aria-label="Main">
+    <div class="nav__side nav__side--l">
+      <div class="nav__item" style="--o:3"><a class="nav__link" aria-current="true" href="index.html#work" data-dots="work">Work</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="index.html#process" data-dots="process">Process</a></div>
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="index.html#about" data-dots="about">About</a></div>
+      <a class="nav__quick" href="index.html#work">Work</a>
+    </div>
+    <a class="nav__logo" href="index.html" aria-label="Saif, home page"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="61.0" cy="23.0" r="2.7"/><circle cx="58.3" cy="17.1" r="3.7"/><circle cx="52.6" cy="11.3" r="4.5"/><circle cx="43.4" cy="8.1" r="5.2"/><circle cx="32.4" cy="9.4" r="5.8"/><circle cx="22.7" cy="16.6" r="6.3"/><circle cx="20.3" cy="29.3" r="6.7"/><circle cx="28.2" cy="40.0" r="6.9"/><circle cx="41.0" cy="46.0" r="7.0"/><circle cx="53.7" cy="51.9" r="6.9"/><circle cx="61.6" cy="62.6" r="6.7"/><circle cx="59.3" cy="75.3" r="6.3"/><circle cx="49.8" cy="82.6" r="5.8"/><circle cx="38.7" cy="83.9" r="5.2"/><circle cx="29.5" cy="80.8" r="4.5"/><circle cx="23.7" cy="75.0" r="3.7"/><circle cx="21.0" cy="69.1" r="2.7"/><circle cx="79" cy="81" r="5.6" class="logo-dot"/></svg></a>
+    <div class="nav__side nav__side--r">
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="journey.html" data-dots="journey">Journey</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="index.html#stack" data-dots="stack">Stack</a></div>
+      <div class="nav__item" style="--o:3"><a class="nav__link" href="index.html#archive" data-dots="archive">Archive</a></div>
+      <!-- the phone menu's button: a word that turns from Menu to Close (assets/site/mobile-menu.js) -->
+      <button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <span class="mnav__tl" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- the phone menu: the dark ground drops in as six columns, the words rise into place on their rules,
+     the section you are in is underlined by the pen; the ways to write sit at the foot -->
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="mnav__cols" aria-hidden="true"><i style="--c:0"></i><i style="--c:1"></i><i style="--c:2"></i><i style="--c:3"></i><i style="--c:4"></i><i style="--c:5"></i></div>
+  <div class="mnav__inner">
+    <nav aria-label="Sections">
+      <ul class="mnav__list">
+        <li style="--i:0"><a class="mnav__link" href="index.html#work"><span class="mnav__mask"><span class="mnav__word">Work</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:1"><a class="mnav__link" href="index.html#process"><span class="mnav__mask"><span class="mnav__word">Process</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:2"><a class="mnav__link" href="index.html#about"><span class="mnav__mask"><span class="mnav__word">About</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:3"><a class="mnav__link" href="journey.html"><span class="mnav__mask"><span class="mnav__word">Journey</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:4"><a class="mnav__link" href="index.html#stack"><span class="mnav__mask"><span class="mnav__word">Stack</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:5"><a class="mnav__link" href="index.html#archive"><span class="mnav__mask"><span class="mnav__word">Archive</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:6"><a class="mnav__link" href="contact.html"><span class="mnav__mask"><span class="mnav__word">Contact</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="mnav__foot">
+      <div class="mnav__block">
+        <p class="mnav__label">Write to him</p>
+        <a class="mnav__mail" href="mailto:connect.saifurrehman@gmail.com?subject=Project%20enquiry">connect.saifurrehman@gmail.com</a>
+      </div>
+      <div class="mnav__block">
+        <p class="mnav__label">Find him on</p>
+        <ul class="mnav__soc">
+          <li><a href="https://www.linkedin.com/in/saif-developer/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/Leader437" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.upwork.com/freelancers/~0127e549739810c4bb" target="_blank" rel="noopener">Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://wa.me/923274228096" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<main id="top">
+<article>
+  <section class="pj" aria-labelledby="pj-h">
+    <div class="wrap pj__top">
+      <div class="pj__line"><span class="tag">04  Barbex</span></div>
+      <h1 id="pj-h">Barbex</h1>
+      <div class="pj__grid">
+        <p class="pj__say">The one judging your grill. It cleans barbecues around Whistler, Canada, and has one answer for everything: Book now.</p>
+        <dl class="pj__facts"><dt>Year</dt><dd>2025</dd><dt>What</dt><dd>Site for a barbecue cleaning company</dd><dt>With</dt><dd>Persee</dd><dt>Built with</dt><dd>Webflow, Webflow interactions, Swiper</dd></dl>
+        <div class="pj__go"><a class="btn btn--primary" href="https://www.barbexcleaning.ca/" target="_blank" rel="noopener">Visit barbexcleaning.ca<span class="sr-only"> (opens in a new tab)</span></a></div>
+      </div>
+    </div>
+    <div class="toy" id="try" data-toy data-scrub hidden><div class="wrap">
+      <div class="toy__head"><h2>Clean it yourself.</h2><p>They scrub barbecues for a living. I let their front page go for a few summers, in their honour. You have the brush.</p></div>
+      <div class="toy__box"><div class="pframe"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><div class="scrub__view"><img src="assets/site/projects/barbex-front.webp" width="1613" height="1008" alt="The front page of Barbex: BBQ cleaning that hits different, with a big orange flame."><canvas aria-hidden="true"></canvas></div><div class="saif" aria-hidden="true" style="left:46%;top:44%"><svg viewBox="0 0 20 22" width="20" height="22"><path d="M2 1.5 18 12l-7.2 1.4L7 20.2z"/></svg><b>Scrub here</b></div></div>
+<div class="scrub__under"><div><span class="scrub__pct" data-pct>0%</span><div class="scrub__bar"><i></i></div></div><p class="toy__say" data-say role="status"></p><button class="chipbtn" type="button" data-wipe>Clean it for me</button><button class="chipbtn" type="button" data-again hidden>Make it dirty again</button></div></div>
+    </div></div>
+  </section>
+  <section class="walk" data-films="assets/site/projects/barbex" aria-labelledby="walk-h">
+    <div class="walk__stage"><div class="wrap walk__in">
+      <h2 id="walk-h">Dirty to done.</h2>
+      <div class="walk__right"><div class="walk__pick"><span class="tag">barbexcleaning.ca</span><button class="chipbtn" type="button" data-size="d" aria-pressed="true">Computer</button><button class="chipbtn" type="button" data-size="p" aria-pressed="false">Phone</button></div><div class="walk__view" aria-hidden="true"><div class="walk__screen"><span class="walk__bar"><i></i></span></div></div></div>
+      <ol class="walk__list">
+        <li data-d="0 .4" data-p="0 .3"><img src="assets/site/projects/barbex-1.webp" width="1152" height="720" alt="The front page: BBQ cleaning that hits different." loading="lazy"><h3><button type="button">The flame</button></h3><p>A flame, a promise and an orange button. Remember the button.</p></li>
+        <li data-d="2.1 3" data-p="2 3.4"><img src="assets/site/projects/barbex-2.webp" width="1152" height="720" alt="Three cleaning plans side by side." loading="lazy"><h3><button type="button">The plans</button></h3><p>Three plans, hung like stairs so your eye walks down them.</p></li>
+        <li data-d="4.7 5.3" data-p="5 6.3"><img src="assets/site/projects/barbex-3.webp" width="1152" height="720" alt="Four steps, from booking to grilling." loading="lazy"><h3><button type="button">The steps</button></h3><p>Book, clean, polish, grill. Step four is all yours.</p></li>
+        <li data-d="6 6.6" data-p="6.9 7.4"><img src="assets/site/projects/barbex-4.webp" width="1152" height="720" alt="The Barbex mascot giving a thumbs up." loading="lazy"><h3><button type="button">The boss</button></h3><p>The man in the cap. He has seen your grease tray.</p></li>
+        <li data-d="8.5 9" data-p="8.45 8.65"><img src="assets/site/projects/barbex-5.webp" width="1152" height="720" alt="The clean behind the flame, on orange." loading="lazy"><h3><button type="button">The finish</button></h3><p>One last big orange wall. And, yes, the button.</p></li>
+      </ol>
+    </div></div>
+  </section>
+  <section class="know" aria-labelledby="know-h">
+    <div class="wrap"><h2 id="know-h">What I know about it.</h2><dl><div><dt>Saif did</dt><dd>The build, in Webflow, with the Persee team.</dd></div><div><dt>The motion</dt><dd>35 parts of the front page have their own movement, all of it made inside Webflow.</dd></div><div><dt>Two languages</dt><dd>English and French, from a switch in the corner.</dd></div><div><dt>The reviews</dt><dd>Two at a time on a laptop, one at a time on a phone.</dd></div></dl></div>
+  </section>
+  <section class="next" aria-label="Next project">
+    <a class="next__a" href="founders.html" data-cursor="Next" style="--nk:0.204"><div class="wrap"><span class="tag">Next in the family</span><span class="next__name">Founders</span><span class="next__pic"><img src="assets/site/projects/founders-1.webp" width="1152" height="720" alt="" loading="lazy"></span></div></a>
+    <div class="next__row"><div class="wrap"><a href="reno-energie.html">Back to Réno Énergie</a><a href="index.html#work">The whole family</a><a href="contact.html">Make a new one</a></div></div>
+  </section>
+</article>
+</main>
+
+<footer class="cfoot ground-inverse">
+  <div class="wrap">
+    <span>&copy; 2026 Saif ur Rehman</span>
+    <span class="footer__clock">Burewala, Pakistan<span hidden> &middot; <time data-clock></time> at his desk</span></span>
+    <a class="link" href="index.html#work">Back to his work</a>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/site/site.js?v=34" defer></script>
+<script src="assets/site/project.js?v=9" defer></script>
+<script src="assets/site/try/scrub.js?v=9" defer></script>
+<script src="assets/site/cursor.js?v=23" defer></script>
+<script src="assets/site/text-motion.js?v=6" defer></script>
+<script src="assets/site/nav.js?v=4" defer></script>
+<script src="assets/site/mobile-menu.js?v=3" defer></script>
+</body>
+</html>

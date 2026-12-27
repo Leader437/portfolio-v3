@@ -24,7 +24,7 @@ window.buildWork = (mm) => {
     const items = [...work.querySelectorAll(".project")], n = items.length;
     const shots = items.map((e) => e.querySelector(".project__shot")), infos = items.map((e) => e.querySelector(".project__info"));
     const names = items.map((e) => e.dataset.name), links = shots.map((s) => s.querySelector("a"));
-    const word = (a) => (!a.hasAttribute("href") ? "Private" : a.target ? "Visit" : "Start");   // what the cursor says over a frame
+    const word = (a) => a.dataset.word || "Start";   // what the cursor says over a frame
     work.classList.add("work--board");
     const made = [], add = (tag, cls, parent) => { const e = document.createElement(tag); e.className = cls; parent.append(e); made.push(e); return e; };
 

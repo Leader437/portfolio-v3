@@ -1,0 +1,38 @@
+/* Stockforge: the till */
+.till { --sb: #fff; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: #eef5f1; color: #10241c; --bg: #eef5f1; --ink: #10241c; --line-strong: #10241c3d; --fo: #155d42; }
+.till__shelf { padding: clamp(20px, 2.6vw, 40px); }
+.till h3 { margin: 0; font: 500 clamp(22px, 2vw, 30px)/1.1 var(--font-display); letter-spacing: -.03em; }
+.till__sub { margin-top: 6px !important; font: 400 14px/1.5 var(--font-text); color: #47604f; }
+.till__shelf ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 14fr 18fr 24fr; gap: 14px; }
+.till__batch { background: #fff; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 1px #10241c1f; transition: box-shadow .3s; }
+.till__batch.is-open { box-shadow: inset 0 0 0 2px #155d42; }
+.till__exp { font: 400 13px/1.45 var(--font-text); } .till__exp b { display: block; font-weight: 600; } .till__exp span { color: #47604f; }
+.till__cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(24px, 1fr)); gap: 5px; align-content: start; flex: 1; }
+.till__cells i { aspect-ratio: 1; background: #1f8a62; position: relative; transition: background-color .3s, scale .45s cubic-bezier(.3, 1.5, .5, 1); }
+.till__batch:nth-child(1) i { background: #d9822b; } .till__batch:nth-child(2) i { background: #1f8a62; } .till__batch:nth-child(3) i { background: #155d42; }
+.till__cells i.is-out { background: #10241c1c !important; scale: .42; }
+.till__left { font: 500 13px/1.3 var(--font-text); font-variant-numeric: tabular-nums; }
+.till__ask { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px auto; gap: 14px; align-items: center; margin-top: 22px; color: #155d42; --a: #155d42; --sb: #eef5f1; }
+.till__ask .chipbtn { padding: 0; font-size: 20px; }
+.till__num { font: 500 44px/1 var(--font-display); letter-spacing: -.04em; min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; color: #10241c; }
+.till__say { margin-top: 8px !important; min-height: 3.2em; font: 500 15px/1.6 var(--font-text); }
+.till__side { background: #155d42; padding: clamp(20px, 2.6vw, 40px); display: flex; flex-direction: column; gap: 18px; color: #eef5f1; --ink: #eef5f1; --fo: #fff; --line-strong: #eef5f16b; --a: #eef5f1; --ai: #10241c; }
+.till__bill { position: relative; background: #fff; color: #10241c; padding: 20px 20px 18px; min-height: 236px; display: flex; flex-direction: column; font: 400 14px/1.5 var(--font-text); }
+.till__bill h3 { display: flex; justify-content: space-between; align-items: baseline; }
+.till__bill ul { list-style: none; margin: 14px 0; padding: 0; flex: 1; }
+.till__bill li { display: grid; grid-template-columns: 7ch minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; border-top: 1px dashed #10241c38; font-variant-numeric: tabular-nums; }
+.till__sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 2px solid #10241c; padding-top: 12px; }
+.till__sum b { font: 500 clamp(26px, 2.3vw, 36px)/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.till__paisa { text-align: right; color: #47604f; font-size: 13px; margin-top: 4px !important; }
+.till__stamp { position: absolute; right: 14px; top: 13px; padding: 5px 10px 6px; border: 2px solid #c2410c; color: #c2410c; background: #fff; font: 600 15px/1 var(--font-mono); rotate: -7deg; opacity: 0; scale: 1.7; transition: opacity .12s, scale .28s cubic-bezier(.2, 1.4, .4, 1); }
+.is-saved .till__stamp { opacity: 1; scale: 1; }
+.till__do { display: flex; flex-wrap: wrap; gap: 10px; } .till__do [hidden] { display: none; }
+.till__do .chipbtn--go { background: #eef5f1; color: #10241c; border-color: transparent; }
+.till__trail { list-style: none; margin: auto 0 0; padding: 0; min-height: 84px; font: 400 13px/1.6 var(--font-text); white-space: pre-wrap; }
+@media (max-width: 1099px) { .till { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+  .till__shelf ul { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .till__batch { padding: 11px 12px; gap: 9px; } .till__exp { display: flex; justify-content: space-between; gap: 10px; } .till__exp b { display: inline; }
+  .till__cells { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; } .till__left { display: none; }
+  .till__ask { grid-template-columns: 44px minmax(0, 1fr) 44px; } .till__num { grid-row: 1; grid-column: 1 / -1; text-align: left; }
+}

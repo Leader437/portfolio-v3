@@ -1,0 +1,13 @@
+/* Persée: the constellation */
+.sky { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: clamp(28px, 4vw, 64px); align-items: center; }
+.sky__map { position: relative; height: min(72svh, 680px); margin-left: calc(-1 * var(--gut)); }
+.sky__map canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 90%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 6%, #000 90%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent); mask-composite: intersect; }
+.sky__star { position: absolute; width: 52px; height: 52px; margin: -26px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.sky__star span { position: absolute; left: 42px; top: 50%; translate: 0 -50%; white-space: nowrap; font: 500 13px/1 var(--font-text); opacity: .74; transition: opacity .2s; } .sky__star.is-left span { left: auto; right: 42px; }
+.sky__star.is-lit span { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .sky__star:hover span { opacity: 1; } }
+.sky__pic { aspect-ratio: 1.6; background: #0c0c0c; position: relative; overflow: clip; box-shadow: inset 0 0 0 1px #ffffff26; }
+.sky__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sky__side h3 { margin: 20px 0 6px; font: 500 clamp(24px, 2.2vw, 34px)/1.05 var(--font-display); letter-spacing: -.035em; }
+.sky__side .toy__say { min-height: 6.4em; } .sky__side .tag { color: #ff6b6f; font-size: 13px; display: block; margin-top: 14px; }
+@media (max-width: 899px) { .sky { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } .sky__map { height: 118vw; max-height: 620px; margin-inline: calc(-1 * var(--gut)); } }

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WapsiLoad, cargo space on trucks driving home | Saif ur Rehman</title>
+<meta name="description" content="Trucks often drive home half empty. WapsiLoad sells the gap by the kilo. Pick a road, load a truck and send it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WapsiLoad, cargo space on trucks driving home">
+<meta property="og:description" content="Trucks often drive home half empty. WapsiLoad sells the gap by the kilo. Pick a road, load a truck and send it.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#310d1a">
+<!-- <link rel="canonical" href="https://[your domain]/"> : add once the site has its domain -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="service">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Code+Pro:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  /* palette: warm stone and orange, after the inspiration site (sand, dark brown, light stone, orange) */
+  --p-bg: #f5f5f4; --p-surface: #e7e5e4; --p-ink: #1c1917; --p-muted: #6f6a66;
+  --p-accent: #f54900; --p-accent-ink: #ffffff; --p-action: #f54900; --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1917; --p-inv-surface: #292524; --p-inv-ink: #f5f5f4; --p-inv-muted: #a6a09b;
+  --p-inv-accent: #f5f5f4; --p-inv-accent-ink: #1c1917; --p-inv-action: #f5f5f4; --p-inv-action-ink: #1c1917;
+  --orange-lit: #ff6a2b;      /* the orange on the dark grounds */
+  --orange-soft: #ff8c5a;
+  /* type: after the inspiration site's Saans (a paid face; Hanken Grotesk is the free one closest to it)
+     and Office Code Pro (built on Source Code Pro). With a Saans licence, its @font-face makes it lead. */
+  --font-display: "Saans", "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --font-mono: "Office Code Pro", "Source Code Pro", ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.05em;
+}
+</style>
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/site/site.css?v=81">
+<script>
+// the loader plays on the first page of a visit and on a reload; otherwise the hero makes its usual entrance
+(() => {
+  const c = document.documentElement.classList;
+  window.ldOff = () => { c.remove('ld-on'); c.add('m-enter'); setTimeout(() => c.add('m-enter-done'), 700); };
+  let play = false;
+  try {
+    const how = performance.getEntriesByType('navigation')[0]?.type;
+    play = !matchMedia('(prefers-reduced-motion: reduce)').matches && how !== 'back_forward' && (how === 'reload' || !sessionStorage.getItem('ld'));
+    sessionStorage.setItem('ld', '1');
+  } catch { /* no storage: no loader */ }
+  if (play) c.add('ld-on'); else window.ldOff();
+})();
+</script>
+<script src="assets/site/loader.js?v=12" onerror="ldOff()"></script>
+<link rel="stylesheet" href="assets/site/project.css?v=9">
+<link rel="stylesheet" href="assets/site/try/load.css?v=9">
+<noscript><style>.pj .toy{display:none}</style></noscript>
+</head>
+<body class="ppage" style="--g:#310d1a;--gi:#f9f1f0;--a:#ecb48f;--ai:#22141a;--k:0.19">
+<header class="nav nav--tone is-top">
+  <!-- one bar in the middle, the logo at its heart: assets/site/nav.js -->
+  <span class="nav__glass" aria-hidden="true"></span>
+  <svg class="nav__edge" aria-hidden="true"><path/></svg>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <nav class="nav__row" id="site-nav" aria-label="Main">
+    <div class="nav__side nav__side--l">
+      <div class="nav__item" style="--o:3"><a class="nav__link" aria-current="true" href="index.html#work" data-dots="work">Work</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="index.html#process" data-dots="process">Process</a></div>
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="index.html#about" data-dots="about">About</a></div>
+      <a class="nav__quick" href="index.html#work">Work</a>
+    </div>
+    <a class="nav__logo" href="index.html" aria-label="Saif, home page"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="61.0" cy="23.0" r="2.7"/><circle cx="58.3" cy="17.1" r="3.7"/><circle cx="52.6" cy="11.3" r="4.5"/><circle cx="43.4" cy="8.1" r="5.2"/><circle cx="32.4" cy="9.4" r="5.8"/><circle cx="22.7" cy="16.6" r="6.3"/><circle cx="20.3" cy="29.3" r="6.7"/><circle cx="28.2" cy="40.0" r="6.9"/><circle cx="41.0" cy="46.0" r="7.0"/><circle cx="53.7" cy="51.9" r="6.9"/><circle cx="61.6" cy="62.6" r="6.7"/><circle cx="59.3" cy="75.3" r="6.3"/><circle cx="49.8" cy="82.6" r="5.8"/><circle cx="38.7" cy="83.9" r="5.2"/><circle cx="29.5" cy="80.8" r="4.5"/><circle cx="23.7" cy="75.0" r="3.7"/><circle cx="21.0" cy="69.1" r="2.7"/><circle cx="79" cy="81" r="5.6" class="logo-dot"/></svg></a>
+    <div class="nav__side nav__side--r">
+      <div class="nav__item" style="--o:1"><a class="nav__link" href="journey.html" data-dots="journey">Journey</a></div>
+      <div class="nav__item" style="--o:2"><a class="nav__link" href="index.html#stack" data-dots="stack">Stack</a></div>
+      <div class="nav__item" style="--o:3"><a class="nav__link" href="index.html#archive" data-dots="archive">Archive</a></div>
+      <!-- the phone menu's button: a word that turns from Menu to Close (assets/site/mobile-menu.js) -->
+      <button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <span class="mnav__tl" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- the phone menu: the dark ground drops in as six columns, the words rise into place on their rules,
+     the section you are in is underlined by the pen; the ways to write sit at the foot -->
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="mnav__cols" aria-hidden="true"><i style="--c:0"></i><i style="--c:1"></i><i style="--c:2"></i><i style="--c:3"></i><i style="--c:4"></i><i style="--c:5"></i></div>
+  <div class="mnav__inner">
+    <nav aria-label="Sections">
+      <ul class="mnav__list">
+        <li style="--i:0"><a class="mnav__link" href="index.html#work"><span class="mnav__mask"><span class="mnav__word">Work</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:1"><a class="mnav__link" href="index.html#process"><span class="mnav__mask"><span class="mnav__word">Process</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:2"><a class="mnav__link" href="index.html#about"><span class="mnav__mask"><span class="mnav__word">About</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:3"><a class="mnav__link" href="journey.html"><span class="mnav__mask"><span class="mnav__word">Journey</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:4"><a class="mnav__link" href="index.html#stack"><span class="mnav__mask"><span class="mnav__word">Stack</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:5"><a class="mnav__link" href="index.html#archive"><span class="mnav__mask"><span class="mnav__word">Archive</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+        <li style="--i:6"><a class="mnav__link" href="contact.html"><span class="mnav__mask"><span class="mnav__word">Contact</span></span><svg class="mnav__pen" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 17 C 46 11, 128 7, 296 11 C 300 11.2, 299 13.4, 293 13.8 C 226 16, 150 19, 98 24 C 70 27, 66 34, 96 35 C 146 37, 206 34, 252 29" pathLength="1"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="mnav__foot">
+      <div class="mnav__block">
+        <p class="mnav__label">Write to him</p>
+        <a class="mnav__mail" href="mailto:connect.saifurrehman@gmail.com?subject=Project%20enquiry">connect.saifurrehman@gmail.com</a>
+      </div>
+      <div class="mnav__block">
+        <p class="mnav__label">Find him on</p>
+        <ul class="mnav__soc">
+          <li><a href="https://www.linkedin.com/in/saif-developer/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/Leader437" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.upwork.com/freelancers/~0127e549739810c4bb" target="_blank" rel="noopener">Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://wa.me/923274228096" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<main id="top">
+<article>
+  <section class="pj" aria-labelledby="pj-h">
+    <div class="wrap pj__top">
+      <div class="pj__line"><span class="tag">02  WapsiLoad</span></div>
+      <h1 id="pj-h">WapsiLoad</h1>
+      <div class="pj__grid">
+        <p class="pj__say">The one who can't stand waste. Trucks often drive home half empty, so it sells the gap by the kilo. Wapsi is Urdu for the way back.</p>
+        <dl class="pj__facts"><dt>Year</dt><dd>2026</dd><dt>What</dt><dd>Webathon project, team of two</dd><dt>Saif did</dt><dd>The design and the front end</dd><dt>Built with</dt><dd>React, TypeScript, NestJS, PostgreSQL</dd></dl>
+        <div class="pj__go"><a class="btn btn--primary" href="https://wapsiload.vercel.app/" target="_blank" rel="noopener">Visit wapsiload.vercel.app<span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://github.com/Leader437/webathon-project" target="_blank" rel="noopener">See the code<span class="sr-only"> (opens in a new tab)</span></a></div>
+      </div>
+    </div>
+    <div class="toy" id="try" data-toy data-load hidden><div class="wrap">
+      <div class="toy__head"><h2>Got something heavy?</h2><p>Pick a road and a weight. The price uses the product's own sums. At the other end the driver will want a code, so keep an eye on it.</p></div>
+      <div class="toy__box pframe"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><div class="load"><div class="load__map"><canvas aria-hidden="true"></canvas></div>
+<div class="load__main"><div class="load__routes" role="group" aria-label="Route"><button class="chipbtn" type="button" data-route aria-pressed="true">Multan to Karachi</button><button class="chipbtn" type="button" data-route aria-pressed="false">Lahore to Karachi</button><button class="chipbtn" type="button" data-route aria-pressed="false">Faisalabad to Islamabad</button><button class="chipbtn" type="button" data-route aria-pressed="false">Sialkot to Peshawar</button></div>
+<div class="load__truck" aria-hidden="true"><div class="load__bed" data-bed></div><div class="load__cab"></div><b></b><b></b><b></b></div>
+<div class="load__kg"><output><span data-kg>800</span> <small>kg</small></output><input class="slide" type="range" min="100" max="5000" step="50" value="800" aria-label="Weight of your load"></div>
+<dl><div><dt>your share of the truck</dt><dd data-shared></dd></div><div><dt>a whole <span data-truck></span></dt><dd data-whole></dd></div><div><dt>stays with you</dt><dd data-saved></dd></div></dl>
+<p class="load__sum"><span data-sum></span>. Every price here is an estimate.</p>
+<div class="load__send"><button class="chipbtn" type="button" data-send aria-pressed="true">Send it</button><ol class="load__steps" data-steps><li>Requested</li><li>Accepted</li><li>Picked up</li><li>On the road</li><li>Delivered</li></ol></div>
+<form class="load__code" data-form autocomplete="off"><label for="load-code">The driver asks for your code, <b data-secret></b></label><input id="load-code" data-code inputmode="numeric" maxlength="7" placeholder="000000"><button class="chipbtn" type="submit" aria-pressed="true">Hand it over</button></form>
+<p class="toy__say" data-say role="status">This truck is driving home anyway.</p></div></div></div>
+    </div></div>
+  </section>
+  <section class="walk" data-films="assets/site/projects/wapsiload" aria-labelledby="walk-h">
+    <div class="walk__stage"><div class="wrap walk__in">
+      <h2 id="walk-h">From gap to goods.</h2>
+      <div class="walk__right"><div class="walk__pick"><span class="tag">wapsiload.vercel.app</span><button class="chipbtn" type="button" data-size="d" aria-pressed="true">Computer</button><button class="chipbtn" type="button" data-size="p" aria-pressed="false">Phone</button></div><div class="walk__view" aria-hidden="true"><div class="walk__screen"><span class="walk__bar"><i></i></span></div></div></div>
+      <ol class="walk__list">
+        <li data-d="0 .9" data-p="0 .9"><img src="assets/site/projects/wapsiload-1.webp" width="1152" height="720" alt="The search screen lying on a night road." loading="lazy"><h3><button type="button">The road</button></h3><p>The page opens on a road at night, and the app comes driving up it.</p></li>
+        <li data-d="2.5 3.3" data-p="2.4 3.2"><img src="assets/site/projects/wapsiload-2.webp" width="1152" height="720" alt="The price calculator for an 800 kilo load." loading="lazy"><h3><button type="button">The price</button></h3><p>You see what it costs before you sign up. Your kilos on one side, a whole truck on the other.</p></li>
+        <li data-d="4.4 5.1" data-p="5.2 6.1"><img src="assets/site/projects/wapsiload-3.webp" width="1152" height="720" alt="Three matching trucks with prices." loading="lazy"><h3><button type="button">The search</button></h3><p>Only trucks that pass both your cities, in the right order, with room to spare.</p></li>
+        <li data-d="5.4 5.85" data-p="6.7 7.4"><img src="assets/site/projects/wapsiload-4.webp" width="1152" height="720" alt="The booking request form with its price." loading="lazy"><h3><button type="button">The ask</button></h3><p>Goods, weight, pickup, receiver, price. Nothing waits until the last page to surprise you.</p></li>
+        <li data-d="6.05 6.5" data-p="7.7 8.1"><img src="assets/site/projects/wapsiload-5.webp" width="1152" height="720" alt="A driver accepting a load." loading="lazy"><h3><button type="button">The yes</button></h3><p>The driver accepts and those kilos are held. Nobody can book them twice.</p></li>
+      </ol>
+    </div></div>
+  </section>
+  <section class="know" aria-labelledby="know-h">
+    <div class="wrap"><h2 id="know-h">What I know about it.</h2><dl><div><dt>Double booking</dt><dd>Accepting a load and taking its space happen in one step in the database, so two people never get the same kilos.</dd></div><div><dt>The code</dt><dd>Six digits that only the sender sees. The driver needs them, and a photo, to close the job.</dd></div><div><dt>Tracking</dt><dd>The receiver follows the truck from a link. No account, no phone numbers shown.</dd></div><div><dt>The team</dt><dd>Two people. Saif drew it and built the front, his teammate took the back.</dd></div></dl></div>
+  </section>
+  <section class="next" aria-label="Next project">
+    <a class="next__a" href="reno-energie.html" data-cursor="Next" style="--nk:0.147"><div class="wrap"><span class="tag">Next in the family</span><span class="next__name">Réno Énergie</span><span class="next__pic"><img src="assets/site/projects/reno-energie-1.webp" width="1152" height="720" alt="" loading="lazy"></span></div></a>
+    <div class="next__row"><div class="wrap"><a href="stockforge.html">Back to Stockforge</a><a href="index.html#work">The whole family</a><a href="contact.html">Make a new one</a></div></div>
+  </section>
+</article>
+</main>
+
+<footer class="cfoot ground-inverse">
+  <div class="wrap">
+    <span>&copy; 2026 Saif ur Rehman</span>
+    <span class="footer__clock">Burewala, Pakistan<span hidden> &middot; <time data-clock></time> at his desk</span></span>
+    <a class="link" href="index.html#work">Back to his work</a>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/site/site.js?v=34" defer></script>
+<script src="assets/site/project.js?v=9" defer></script>
+<script src="assets/site/try/load.js?v=9" defer></script>
+<script src="assets/site/cursor.js?v=23" defer></script>
+<script src="assets/site/text-motion.js?v=6" defer></script>
+<script src="assets/site/nav.js?v=4" defer></script>
+<script src="assets/site/mobile-menu.js?v=3" defer></script>
+</body>
+</html>

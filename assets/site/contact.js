@@ -12,7 +12,7 @@
   "use strict";
   const form = document.querySelector("[data-tell]"), frame = document.querySelector("[data-frame]");
   if (!form || !frame) return;
-  const MAIL = "connect.saifurrehman@gmail.com", CHAT = "https://wa.me/923046501042";
+  const MAIL = "connect.saifurrehman@gmail.com", CHAT = "https://wa.me/923274228096";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const { min, max, round, ceil, floor, exp, hypot, random } = Math;
   const f = Object.fromEntries(["name", "kind", "title", "job", "have"].map((k) => [k, form.elements[k]]));

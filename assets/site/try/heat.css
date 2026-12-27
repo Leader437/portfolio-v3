@@ -1,0 +1,21 @@
+/* Réno Énergie: the thermal camera */
+.heat__view { --x: 62%; --y: 40%; --r: clamp(74px, 12.5vw, 190px); position: relative; aspect-ratio: 1.6 / 1.1; overflow: clip; touch-action: pan-y; cursor: crosshair; background: #e8e8e4; }
+.has-cursor .heat__view { cursor: none; }
+.heat__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; user-select: none; -webkit-user-drag: none; }
+.heat__hot { clip-path: circle(var(--r) at var(--x) var(--y)); }
+.heat__ring { position: absolute; left: var(--x); top: var(--y); width: calc(2 * var(--r)); height: calc(2 * var(--r)); translate: -50% -50%; border-radius: 50%; border: 3px solid #0b2b26; box-shadow: 0 0 0 2px #d3fd9b; pointer-events: none; }
+.heat__ring::before, .heat__ring::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 2px; translate: -50% -50%; background: #fff; } .heat__ring::after { rotate: 90deg; }
+.heat__mark { position: absolute; z-index: 3; width: 30px; height: 30px; margin: -15px; display: grid; place-items: center; border-radius: 50%; background: #d3fd9b; color: #0b2b26; font: 600 14px/1 var(--font-mono); opacity: 0; scale: .3; transition: opacity .2s, scale .45s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+.heat__mark.is-found { opacity: 1; scale: 1; }
+.heat__under { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 7vw, 120px); padding-top: 26px; align-items: start; }
+.heat__spots { display: flex; flex-wrap: wrap; gap: 8px; }
+.heat__spots .chipbtn.is-found:not([aria-pressed="true"]) { border-color: var(--a); }
+.heat__under .tag { display: block; margin-bottom: 8px; color: var(--a); font-size: 13px; }
+.heat__under .toy__say { min-height: 4.8em; }
+@media (max-width: 899px) { .heat__under { grid-template-columns: minmax(0, 1fr); row-gap: 20px; } .heat__under > :last-child { order: -1; } }
+@media (min-width: 900px) {
+  [data-heat] .toy__box { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, min(76%, (100svh - 170px) * 1.4545)); column-gap: clamp(28px, 3.4vw, 56px); }
+  .heat__view { --r: clamp(74px, 10vw, 160px); }
+  .heat__under { order: -1; grid-template-columns: minmax(0, 1fr); align-content: space-between; row-gap: 28px; padding: 0; }
+  .heat__under > :last-child { order: -1; } .heat__spots { flex-direction: column; align-items: flex-start; }
+}

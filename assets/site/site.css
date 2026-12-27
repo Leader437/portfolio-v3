@@ -141,12 +141,13 @@ main > section.hero--portrait { padding-bottom: 0; overflow: clip;
 .project__meta { color: var(--orange-lit); font-family: var(--font-mono); }
 .project__tools { color: var(--muted); }
 .project__info > p { grid-column: 2; grid-row: 2 / span 2; font-size: 15px; line-height: 1.6; max-width: 60ch; }
-.project__link { grid-column: 1; grid-row: 3; justify-self: start; white-space: nowrap; }
+.project__link, .project__links { grid-column: 1; grid-row: 3; justify-self: start; white-space: nowrap; }
+.project__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; } .project__links .t-label { color: var(--muted); font-size: 13px; }
 .project--empty .project__shot a { aspect-ratio: 16 / 10; background: none; border: 1.5px dashed color-mix(in oklab, #f5f5f4 45%, transparent); }
 .project__plus { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; translate: -50% -50%; background: linear-gradient(currentColor 0 0) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) 50% / 1.5px 100% no-repeat; transition: rotate .5s cubic-bezier(.2, .8, .2, 1); }
 .project__shot a:hover .project__plus { rotate: 90deg; }
 @media (max-width: 767px) {
-  .project__info { grid-template-columns: minmax(0, 1fr); row-gap: 12px; } .project__name { font-size: clamp(34px, 10.4vw, 60px); } .project__info > :is(p, .project__link) { grid-column: 1; grid-row: auto; }
+  .project__info { grid-template-columns: minmax(0, 1fr); row-gap: 12px; } .project__name { font-size: clamp(34px, 10.4vw, 60px); } .project__info > :is(p, .project__link, .project__links) { grid-column: 1; grid-row: auto; }
   .project__info > p { font-size: 14px; line-height: 1.55; } .project__facts { gap: 2px; }
 }
 
@@ -539,38 +540,37 @@ footer.closing > .wrap { row-gap: var(--s-6); }
 
 /* ============================================================================
    CURSOR (assets/site/cursor.js): a dot on the pointer and a ring gliding after
-   it. The whole layer blends by difference, so white reads as the inverse of
-   whatever lies under it, on the dark and light grounds alike. Mouse and
-   trackpad only, never under reduced motion (the script adds .has-cursor).
+   it, light on dark and ink on light, with a thin outline of the other colour
+   so they show on pictures that are both. Mouse and trackpad only, never under reduced motion (the script adds .has-cursor).
    ========================================================================== */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
 /* two small fixed layers, no blending (an inverting blend re-blended every frame of the portrait
-   under it); their colour follows the ground: light on the dark sections, ink on the light ones */
+   under it); their colour follows what is really under them */
 .cursor-ring, .cursor-dot { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2147483000;
-  pointer-events: none; will-change: transform; contain: layout style; color: #f5f5f4;
+  pointer-events: none; will-change: transform; contain: layout style; color: #f5f5f4; --edge: #1c1917a6;
   opacity: 0; transition: opacity .3s ease, color .25s ease; }
-.cursor-ring.on-light, .cursor-dot.on-light { color: #1c1917; }
+.cursor-ring.on-light, .cursor-dot.on-light { color: #1c1917; --edge: #f5f5f4d9; }
 .cursor-ring.is-on, .cursor-dot.is-on { opacity: 1; }
 /* the portrait keeps the ordinary pointer (as in its first demo): the custom cursor steps aside there */
 .cursor-ring.is-away, .cursor-dot.is-away { opacity: 0; }
 html.has-cursor [data-cursor-native], html.has-cursor [data-cursor-native] * { cursor: auto !important; }
 .cursor-dot::before { content: ""; position: absolute; width: 6px; height: 6px; translate: -50% -50%; border-radius: 50%;
-  background: currentColor; transition: scale .25s cubic-bezier(.2, .7, .2, 1); }
+  background: currentColor; box-shadow: 0 0 0 1.5px var(--edge); transition: scale .25s cubic-bezier(.2, .7, .2, 1); }
 .cursor-dot.is-hidden::before { scale: 0; }
 .cursor-ring__disc { position: absolute; left: 0; top: 0; width: 36px; height: 36px; translate: -50% -50%; border-radius: 50%;
-  border: 1.5px solid currentColor; background: transparent;
+  border: 1.5px solid currentColor; background: transparent; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge);
   transition: width .4s cubic-bezier(.2, .7, .2, 1), height .4s cubic-bezier(.2, .7, .2, 1),
               background-color .25s ease, border-color .25s ease, border-width .25s ease, scale .2s cubic-bezier(.2, .7, .2, 1); }
 .cursor-ring__label { position: absolute; left: 0; top: 0; translate: -50% -50%; white-space: nowrap;
   font: 500 11px/1 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: #fff;
   opacity: 0; transition: opacity .2s ease; }
 /* a link or a button: the ring swells into a soft tinted disc around it */
-.cursor-ring.is-link .cursor-ring__disc { width: 64px; height: 64px; border-width: 1px;
-  background: color-mix(in oklab, currentColor 14%, transparent); border-color: color-mix(in oklab, currentColor 45%, transparent); }
+.cursor-ring.is-link .cursor-ring__disc { width: 64px; height: 64px; border-width: 1.5px;
+  background: color-mix(in oklab, currentColor 14%, transparent); border-color: color-mix(in oklab, currentColor 85%, transparent); }
 /* the portrait and the dotted name: a wide, thin lens over the dots */
 .cursor-ring.is-lens .cursor-ring__disc { width: 116px; height: 116px; border-width: 1px; }
 /* a labelled target (an archive row): an orange badge carrying its word, not inverted */
-.cursor-ring.is-label .cursor-ring__disc { width: 84px; height: 84px; background: #f54900; border-color: #f54900; }
+.cursor-ring.is-label .cursor-ring__disc { width: 84px; height: 84px; background: #f54900; border-color: #f54900; box-shadow: none; }
 .cursor-ring.is-label .cursor-ring__label { opacity: 1; transition-delay: .06s; }
 /* a press squeezes it */
 .cursor-ring.is-down .cursor-ring__disc { scale: .82; }

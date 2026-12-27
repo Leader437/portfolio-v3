@@ -1,0 +1,22 @@
+/* Founders: the cutting desk */
+.cut { background: #0d0d0d; --bg: #0d0d0d; --line-strong: #f8f4e64d; color: #f8f4e6; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.cut__screen { position: relative; aspect-ratio: 1.6; background: #000; overflow: clip; }
+.cut__screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cut__screen::before, .cut__screen::after { content: ""; position: absolute; left: 0; right: 0; height: 8.4%; background: #000; z-index: 1; transition: height .6s cubic-bezier(.22, 1, .36, 1); } .cut__screen::before { top: 0; } .cut__screen::after { bottom: 0; }
+.cut:not(.is-playing) .cut__screen::before, .toy:not(.is-playing) .cut__screen::before, .toy:not(.is-playing) .cut__screen::after { height: 0; }
+.cut__time { position: absolute; z-index: 2; right: 14px; bottom: 12px; padding: 4px 8px; background: #000c; font: 500 13px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.cut__bin { padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: space-between; }
+.cut__bin button, .cut__strip button { appearance: none; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 500 13px/1.3 var(--font-text); }
+.cut__bin img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; transition: scale .5s cubic-bezier(.22, 1, .36, 1); } .cut__bin .p { display: block; overflow: clip; margin-bottom: 6px; }
+.cut__bin button:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .cut__bin button:hover:not(:disabled) img { scale: 1.06; } .cut__strip button:hover img { opacity: .35; } }
+.cut__desk { grid-column: 1 / -1; padding: 16px 14px 14px; border-top: 1px solid #f8f4e62e; }
+.cut__track { position: relative; background: repeating-linear-gradient(90deg, #f8f4e62b 0 1px, transparent 1px calc(100% / 16)); padding-top: 12px; }
+.cut__strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--c, 4), minmax(0, 1fr)); min-height: 86px; }
+.cut__strip li { height: 86px; padding-right: 2px; } .cut__strip button { height: 100%; position: relative; overflow: clip; background: #0f3a2c; }
+.cut__strip img { width: 100%; height: 100%; object-fit: cover; opacity: .62; transition: opacity .2s; } .cut__strip .is-now img { opacity: 1; }
+.cut__strip span { position: absolute; left: 0; bottom: 0; right: 0; padding: 14px 8px 6px; background: linear-gradient(transparent, #000c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cut__head { position: absolute; left: -1px; top: 0; bottom: -6px; width: 2px; background: var(--orange-lit); pointer-events: none; z-index: 2; } .cut__head::before { content: ""; position: absolute; left: -6px; top: 0; width: 14px; height: 10px; background: var(--orange-lit); clip-path: polygon(0 0, 100% 0, 50% 100%); } .cut__head[hidden] { display: none; }
+.cut__do { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; } .cut__do .toy__say { margin-left: auto; }
+.cut__do .chipbtn--go { background: #ece79a; color: #14140c; border-color: transparent; }
+@media (max-width: 899px) { .cut { grid-template-columns: minmax(0, 1fr); } .cut__bin { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .cut__strip, .cut__strip li { min-height: 0; height: 62px; } .cut__strip span { display: none; } .cut__do .toy__say { margin-left: 0; width: 100%; } }

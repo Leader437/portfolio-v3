@@ -1,0 +1,29 @@
+/* WapsiLoad: the map, the load and the price */
+.load { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: #421626; color: #f9f1f0; --sb: #421626; --bg: #421626; --ink: #f9f1f0; --line-strong: #f9f1f04d; --a: #ecb48f; --ai: #22141a; }
+.load__map { position: relative; min-height: 420px; background: #310d1a; }
+.load__map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.load__main { padding: clamp(20px, 2.6vw, 40px); display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.load__routes { display: flex; flex-wrap: wrap; gap: 8px; }
+.load__truck { display: grid; grid-template-columns: minmax(0, 1fr) clamp(54px, 7vw, 92px); align-items: end; gap: 5px; padding-bottom: 20px; position: relative; }
+.load__bed { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 3px; padding: 5px; border: 2px solid #f9f1f0; border-top-style: dashed; direction: rtl; }
+.load__bed i { aspect-ratio: 1; background: #f9f1f01a; transition: background-color .25s, scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+.load__bed i.is-yours { background: #ecb48f; scale: 1.04; }
+.load__cab { height: 78%; border: 2px solid #f9f1f0; border-radius: 0 16px 0 0; position: relative; }
+.load__cab::after { content: ""; position: absolute; right: 7px; top: 9px; width: 42%; height: 36%; border: 2px solid #f9f1f0; border-radius: 0 9px 0 0; }
+.load__truck > b { position: absolute; bottom: 0; width: 26px; height: 26px; border: 2px solid #f9f1f0; border-radius: 50%; background: #421626; }
+.load__truck > b:nth-of-type(1) { left: 8%; } .load__truck > b:nth-of-type(2) { left: calc(8% + 32px); } .load__truck > b:nth-of-type(3) { right: 24px; }
+.load__kg { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; }
+.load__kg output { font: 500 clamp(34px, 3.4vw, 52px)/1 var(--font-display); letter-spacing: -.045em; font-variant-numeric: tabular-nums; min-width: 5.1ch; } .load__kg small { font: 400 14px/1 var(--font-text); letter-spacing: 0; }
+.load dl { margin: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 20px; border-top: 1px solid var(--line-strong); padding-top: 16px; }
+.load dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 5px; } .load dt { font: 400 13px/1.45 var(--font-text); color: #ead9da; } .load dd { margin: 0; font: 500 clamp(22px, 2.1vw, 34px)/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.load dl div:first-child dd { color: #ecb48f; }
+.load__sum { font: 400 13px/1.5 var(--font-text); color: #ead9da; }
+.load__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.load__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 13px/1.4 var(--font-text); color: #ead9dab0; }
+.load__steps li { display: flex; align-items: center; gap: 7px; transition: color .3s; } .load__steps li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; transition: background-color .3s; }
+.load__steps .is-on { color: #f9f1f0; } .load__steps .is-on::before { background: #ecb48f; box-shadow: none; }
+.load__code { display: none; flex-wrap: wrap; gap: 10px 14px; align-items: center; font: 400 14px/1.5 var(--font-text); } .is-asking .load__code { display: flex; }
+.load__code input { width: 9ch; box-sizing: content-box; padding: 0 12px; height: 44px; border: 1px solid #f9f1f0; border-radius: 8px; background: none; color: inherit; font: 500 18px/1 var(--font-mono); letter-spacing: .12em; }
+.load__code b { font-weight: 600; color: #ecb48f; white-space: nowrap; }
+@media (max-width: 999px) { .load { grid-template-columns: minmax(0, 1fr); } .load__map { min-height: 0; aspect-ratio: 1.05; } }
+@media (max-width: 599px) { .load__kg { grid-template-columns: minmax(0, 1fr); } .load dl { grid-template-columns: 1fr 1fr; } .load dl div:first-child { grid-column: 1 / -1; } .load__routes .chipbtn { flex: 1 1 40%; padding: 0 10px; } .load__bed { gap: 2px; padding: 3px; } }
