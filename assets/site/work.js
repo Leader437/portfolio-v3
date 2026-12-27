@@ -17,7 +17,7 @@ window.buildWork = (mm) => {
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   const out = (t) => 1 - (1 - t) ** 3;
 
-  mm.add({ ok: "(min-height: 600px) and (prefers-reduced-motion: no-preference)", phone: "(max-width: 767px)" }, (ctx) => {
+  mm.add({ ok: "(min-height: 600px) and (prefers-reduced-motion: no-preference), (min-width: 1024px) and (min-height: 440px) and (prefers-reduced-motion: no-preference)", phone: "(max-width: 767px)" }, (ctx) => {
     if (!ctx.conditions.ok) return;
     const phone = ctx.conditions.phone;
     const stage = work.querySelector(".work__stage"), board = work.querySelector(".work__board"), head = work.querySelector(".work__head");
@@ -42,29 +42,37 @@ window.buildWork = (mm) => {
     /* ---- where everything lies. The ring: three above, one at each side, two below; the headline is in the middle */
     const RING = [[-1, -1], [0, -1], [1, -1], [1, 0], [0.5, 1], [-0.5, 1], [-1, 0]];
     const NUDGE = [[-0.03, 0.06], [0.04, 0.01], [0.09, 0.07], [0.04, 0], [0.02, -0.04], [-0.02, 0.05], [-0.04, 0]];
-    let W = 0, H = 0, fw = 0, fh = 0, spots = [], home = null, persp = 1500, dpr = 1, mapK = 1, mapB = null;
+    let W = 0, H = 0, fw = 0, fh = 0, side = 0, spots = [], home = null, persp = 1500, dpr = 1, mapK = 1, mapB = null;
     const g = dots.getContext("2d");
     const layout = () => {
-      W = stage.clientWidth; H = phone ? innerHeight : stage.clientHeight; persp = max(1100, W * 1.05);
+      W = document.documentElement.clientWidth; H = innerHeight;   // not the stage: while it is pinned it still has the old window's size
+      persp = max(1100, W * 1.05);
       board.style.left = W / 2 + "px"; board.style.top = H / 2 + "px";
+      work.classList.remove("work--beside"); side = 0;
       let top = phone ? 92 : 104; const wide = phone ? 0 : min(740, W - 56), foot = phone ? 24 : 34;
       // the text is measured first; the picture takes what is left
       fw = phone ? W - 40 : W < 1024 ? W - 72 : min(W * 0.56, 1080);
       infos.forEach((e) => { e.style.width = max(fw, wide) + "px"; });
-      const text = max(...infos.map((e) => e.offsetHeight)), gap = phone ? 22 : 26;
+      let text = max(...infos.map((e) => e.offsetHeight)), gap = phone ? 22 : 26;
       fh = fw / 1.6;
-      if (fh > H - top - foot - text - gap) { fh = max(phone ? 150 : 200, H - top - foot - text - gap); if (!phone) fw = max(fh * 1.6, min(fw, wide)); }
+      // a short, wide window (a laptop at 150%): under the picture the text would leave it tiny, so it stands beside it
+      const tw = clamp(W * 0.3, 320, 420), beside = innerWidth >= 1024 && H - top - foot - text - gap < 340;
+      if (beside) {
+        work.classList.add("work--beside"); infos.forEach((e) => { e.style.width = tw + "px"; });
+        side = 52 + tw; top = 92; gap = text = 0; fw = min(W - 112 - side, (H - top - 56) * 1.6, 1080); fh = fw / 1.6;
+      } else if (fh > H - top - foot - text - gap) { fh = max(phone ? 150 : 200, H - top - foot - text - gap); if (!phone) fw = max(fh * 1.6, min(fw, wide)); }
       top += max(0, H - top - foot - fh - gap - text) * (phone ? 0.3 : 0.5);        // room to spare: the block moves toward the middle
-      const dx = phone ? W * 1.02 : fw + max(W * 0.12, 120), dy = min(H, fh + gap + text + (phone ? 90 : 170));
+      const dx = phone ? W * 1.02 : fw + side + max(W * 0.12, 120), dy = min(H, fh + gap + text + (phone ? 90 : 170));
       spots = RING.map(([a, b], i) => ({ x: a * dx + NUDGE[i][0] * W, y: b * dy + NUDGE[i][1] * H }));
       const lift = (top + fh / 2) - H / 2;                       // the frame's middle, seen from the screen's middle
       spots.forEach((p, i) => {
         const pic = shots[i], w = phone ? fw : min(fw, fh * 1.6); p.w = w; p.h = fh;
         pic.style.cssText = `width:${w}px;height:${fh}px;left:${p.x - w / 2}px;top:${p.y - fh / 2 + lift}px`;
-        infos[i].style.width = max(w, wide) + "px"; infos[i].style.left = p.x - max(w, wide) / 2 + "px"; infos[i].style.top = p.y + fh / 2 + lift + gap + "px";
+        if (beside) { infos[i].style.left = p.x + w / 2 + 52 + "px"; infos[i].style.top = p.y + lift - infos[i].offsetHeight / 2 + "px"; }
+        else { infos[i].style.width = max(w, wide) + "px"; infos[i].style.left = p.x - max(w, wide) / 2 + "px"; infos[i].style.top = p.y + fh / 2 + lift + gap + "px"; }
         p.fy = p.y + lift;
       });
-      const s = phone ? (W * 1.42) / (2 * dx + fw) : min((W * 0.97) / (2 * dx + fw), 0.46);
+      const s = phone ? (W * 1.42) / (2 * dx + fw) : min((W * (side ? 0.88 : 0.97)) / (2 * dx + fw), 0.46);
       home = { x: 0, y: lift - (phone ? 0 : 0.04 * H / s), s, rx: phone ? 0.34 : 0.5, rz: phone ? -0.1 : -0.13 };
       head.style.width = (phone ? W * 0.62 : W * 0.4) / s + "px"; head.style.setProperty("--h2", (phone ? W * 0.108 : min(W * 0.046, 84)) / s + "px");
       head.style.top = lift + "px";
@@ -78,8 +86,8 @@ window.buildWork = (mm) => {
     const REST = 0.17;
     const cam = { x: 0, y: 0, s: 1, rx: 0, rz: 0 }, state = { p: 0, in: 0 }, ptr = { x: 0, y: 0, tx: 0, ty: 0 };
     let dirty = true, at = -2, hand = { x: 0, y: 0 };
-    const stop = (i) => (i === 0 ? home : { x: spots[i - 1].x, y: spots[i - 1].y, s: 1, rx: 0, rz: 0 });
-    const corner = (i) => (i === 0 ? { x: 0.3 * spots[2].x, y: (phone ? 0.25 : 0.35) * spots[4].y } : { x: spots[i - 1].x + spots[i - 1].w / 2, y: spots[i - 1].fy + fh * (spots[i - 1].w < infos[0].offsetWidth - 40 ? 0.2 : 0.5) });   // beside the picture where the name is wider than it
+    const stop = (i) => (i === 0 ? home : { x: spots[i - 1].x + side / 2, y: spots[i - 1].y, s: 1, rx: 0, rz: 0 });
+    const corner = (i) => (i === 0 ? { x: 0.3 * spots[2].x, y: (phone ? 0.25 : 0.35) * spots[4].y } : { x: spots[i - 1].x + spots[i - 1].w / 2, y: spots[i - 1].fy + fh * (!side && spots[i - 1].w < infos[0].offsetWidth - 40 ? 0.2 : 0.5) });   // beside the picture where the name is wider than it
     const aim = () => {
       const i = min(n - 1, floor(state.p)), raw = clamp((state.p - i - REST) / (1 - 2 * REST)), t = ease(raw), a = stop(i), b = stop(i + 1), up = sin(PI * t);
       const x = mix(a.x, b.x, t), y = mix(a.y, b.y, t), far = i === 0 ? 0 : clamp(hypot(b.x - a.x, b.y - a.y) / hypot(W, H));
@@ -131,6 +139,7 @@ window.buildWork = (mm) => {
     const paint = () => {
       choose(aim());
       board.style.transform = `perspective(${persp}px) rotateX(${cam.rx.toFixed(4)}rad) rotateZ(${cam.rz.toFixed(4)}rad) scale(${cam.s.toFixed(4)}) translate(${(-cam.x).toFixed(2)}px,${(-cam.y).toFixed(2)}px)`;
+      head.style.opacity = side ? clamp((0.92 - cam.s) / 0.3).toFixed(3) : "";   // beside the picture the text needs the headline's place
       paintDots(); map.classList.toggle("is-on", state.p > 0.3);
       tags.forEach((e, i) => { const p = spots[i], q = project(p.x - p.w / 2, p.fy - fh / 2); e.style.transform = `translate(${q[0].toFixed(1)}px,${(q[1] - 22).toFixed(1)}px) rotate(${(cam.rz * 0.9).toFixed(4)}rad)`; });
       const q = project(hand.x, hand.y); cur.style.transform = `translate(${(q[0] - 4).toFixed(1)}px,${(q[1] - 4).toFixed(1)}px)`;
@@ -182,7 +191,7 @@ window.buildWork = (mm) => {
       stage.removeEventListener("pointermove", onMove); stage.removeEventListener("pointerleave", onLeave); board.removeEventListener("click", onClick); board.removeEventListener("focusin", onFocus);
       films.forEach((v, k) => { if (v) { clearTimeout(v.wait); v.pause(); shots[k].classList.remove("is-moving"); } }); made.forEach((e) => e.remove());
       [board, head, ...shots, ...infos].forEach((e) => e.removeAttribute("style")); items.forEach((e) => e.classList.remove("is-current"));
-      links.forEach((a) => a && a.setAttribute("data-cursor", word(a))); work.classList.remove("work--board");
+      links.forEach((a) => a && a.setAttribute("data-cursor", word(a))); work.classList.remove("work--board", "work--beside");
     };
   });
 };

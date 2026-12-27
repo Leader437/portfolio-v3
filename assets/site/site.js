@@ -261,13 +261,13 @@
   };
   if (draw) {
     const dm = gsap.matchMedia();
-    dm.add("(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", () => {
+    dm.add("(min-width: 1024px) and (min-height: 500px) and (prefers-reduced-motion: no-preference)", () => {
       const stage = draw.querySelector(".draw__stage");
       draw.classList.add("draw--pinned");
       buildDraw({ trigger: stage, start: "top top", end: () => "+=" + window.innerHeight * 3, pin: stage, pinSpacing: true, scrub: 1, invalidateOnRefresh: true });
       return () => draw.classList.remove("draw--pinned");
     });
-    dm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference), (max-height: 639px) and (prefers-reduced-motion: no-preference)", () => {
+    dm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference), (max-height: 499px) and (prefers-reduced-motion: no-preference)", () => {
       buildDraw({ trigger: draw.querySelector(".draw__svg"), start: "top 85%", end: "bottom 15%", scrub: 0.8 });
     });
   }
